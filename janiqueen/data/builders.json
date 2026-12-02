@@ -179,19 +179,6 @@
   "source": "website",
   "website": "https://allianceengineering.ca"
  },
- "alpha-technologies": {
-  "checked": "2026-11-20",
-  "emails": [
-   "ben@alphabuilders.ca"
-  ],
-  "name": "Alpha Technologies Ltd.",
-  "phones": [
-   "613-229-3653"
-  ],
-  "sites": 1,
-  "source": "website",
-  "website": "https://www.alphabuilders.ca"
- },
  "alti": {
   "checked": "2026-11-20",
   "homes": 0,
@@ -714,7 +701,7 @@
    "613-820-1959",
    "613-777-2835"
   ],
-  "sites": 48,
+  "sites": 47,
   "source": "manual",
   "website": "https://www.cardelhomes.com/ottawa"
  },
@@ -1029,7 +1016,7 @@
    "613-224-7268",
    "613-224-0579"
   ],
-  "sites": 10,
+  "sites": 8,
   "source": "website",
   "website": "https://dolyn.com"
  },
@@ -1337,7 +1324,7 @@
   "phones": [
    "613-748-3700"
   ],
-  "sites": 14,
+  "sites": 7,
   "source": "website",
   "website": "https://glenview.ca"
  },
@@ -1953,7 +1940,7 @@
   "homes": 0,
   "last": "2023-12",
   "name": "M&M Interior Contracting",
-  "sites": 5
+  "sites": 4
  },
  "mackie": {
   "checked": "2026-11-20",
@@ -2032,7 +2019,7 @@
    "613-569-0093",
    "613-569-1366"
   ],
-  "sites": 14,
+  "sites": 13,
   "source": "website",
   "website": "https://marant.ca"
  },
@@ -2539,7 +2526,7 @@
    "613-227-8452",
    "613-831-5674"
   ],
-  "sites": 5,
+  "sites": 4,
   "source": "website",
   "website": "https://pattenhomes.com"
  },
@@ -2744,7 +2731,7 @@
   "phones": [
    "613-739-7111"
   ],
-  "sites": 104,
+  "sites": 102,
   "source": "manual",
   "website": "https://www.richcraft.com"
  },
@@ -2989,13 +2976,6 @@
   "name": "Sylvain Brisebois Construction Ltd.",
   "sites": 1
  },
- "t-and-m-electrical": {
-  "checked": "2026-11-20",
-  "homes": 0,
-  "last": "2021-08",
-  "name": "T & M Electrical Limited",
-  "sites": 2
- },
  "tactron": {
   "checked": "2026-11-20",
   "homes": 0,
@@ -3075,7 +3055,7 @@
    "613-229-2942",
    "613-238-2040"
   ],
-  "sites": 7,
+  "sites": 6,
   "source": "website",
   "website": "https://tartanhomes.com"
  },
@@ -3380,21 +3360,6 @@
   "sites": 2,
   "source": "website",
   "website": "https://victoriainc.ca"
- },
- "vitality-landscaping": {
-  "checked": "2026-11-20",
-  "emails": [
-   "info@vitalitylandscaping.com"
-  ],
-  "homes": 1,
-  "last": "2020-12",
-  "name": "Vitality Landscaping Inc.",
-  "phones": [
-   "613-299-7670"
-  ],
-  "sites": 1,
-  "source": "website",
-  "website": "https://www.vitalitylandscaping.com"
  },
  "warlyn": {
   "checked": "2026-11-20",
