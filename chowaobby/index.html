@@ -55,7 +55,7 @@
       <span class="dot on">YouTube</span>
     </div>
   </header>
-  <main id="feed"><div class="sys">Connecting to Twitch and Kick chat…</div></main>
+  <main id="feed"><div class="sys" id="waiting">Connecting to Twitch and Kick chat…</div></main>
   <aside>
     <div class="bar">
       <span class="tag">YT</span>
@@ -70,6 +70,7 @@
 <script>
 (() => {
   const TWITCH = 'chowaobby';
+  const KICK_CHANNEL = 89755403;
   const KICK_CHATROOM = 89466493;           // kick.com/chowaobby chatroom id; Kick rotated its Pusher key Oct 2026 — if Kick goes red, the key changed again
   const KICK_WS = 'wss://ws-us2.pusher.com/app/34bf7a0ff419a2a775b9?protocol=7&client=js&version=8.4.0&flash=false';
   const DEFAULT_YT = 'DB9m1DPbIJU';
@@ -88,8 +89,7 @@
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   function add(platform, user, color, html) {
-    const first = feed.querySelector('.sys');
-    if (first && first.textContent.startsWith('Connecting')) first.remove();
+    const w = document.getElementById('waiting'); if (w) w.remove();
     const d = document.createElement('div');
     d.className = 'msg';
     d.innerHTML = `<span class="tag ${platform}">${platform === 'tw' ? 'TW' : 'KICK'}</span>` +
@@ -98,7 +98,36 @@
     while (feed.children.length > MAX) feed.firstChild.remove();
     if (stick) feed.scrollTop = feed.scrollHeight; else pausedBtn.style.display = 'block';
   }
-  function status(id, cls) { const el = document.getElementById(id); el.className = 'dot ' + cls; }
+  function status(id, cls) {
+    document.getElementById(id).className = 'dot ' + cls;
+    const w = document.getElementById('waiting');
+    if (w) {
+      const tw = document.getElementById('st-tw').classList.contains('on');
+      const kk = document.getElementById('st-kk').classList.contains('on');
+      if (tw || kk) w.textContent = `Connected to ${[tw && 'Twitch', kk && 'Kick'].filter(Boolean).join(' and ')} — no new messages yet. Chat will show up here as soon as someone types.`;
+    }
+  }
+
+  // ---------- recent history so the page isn't empty ----------
+  async function history() {
+    const items = [];
+    try {
+      const j = await (await fetch('https://recent-messages.robotty.de/api/v2/recent-messages/' + TWITCH + '?limit=30')).json();
+      for (const line of j.messages || []) {
+        const m = line.match(/^@(\S+) :(\w+)!\S+ PRIVMSG #\w+ :(.*)$/);
+        if (!m) continue;
+        const tags = Object.fromEntries(m[1].split(';').map(kv => kv.split('=')));
+        items.push({ t: +tags['tmi-sent-ts'] || 0, p: 'tw', u: tags['display-name'] || m[2], c: tags.color, h: twitchEmotes(m[3], tags.emotes) });
+      }
+    } catch {}
+    try {
+      const j = await (await fetch('https://kick.com/api/v2/channels/' + KICK_CHANNEL + '/messages')).json();
+      for (const d of (j.data && j.data.messages) || []) {
+        items.push({ t: Date.parse(d.created_at) || 0, p: 'kk', u: d.sender?.username || '?', c: d.sender?.identity?.color, h: kickText(d.content || '') });
+      }
+    } catch {}
+    items.sort((a, b) => a.t - b.t).forEach(i => add(i.p, i.u, i.c, i.h));
+  }
 
   // ---------- Twitch (anonymous read-only IRC) ----------
   function twitchEmotes(text, tag) {
@@ -184,8 +213,7 @@
   let saved = null; try { saved = localStorage.getItem('chowa-yt'); } catch {}
   loadYt(parseYt(new URLSearchParams(location.search).get('yt')) || saved || DEFAULT_YT);
 
-  twitch();
-  kick();
+  history().finally(() => { twitch(); kick(); });
 })();
 </script>
 </body>
