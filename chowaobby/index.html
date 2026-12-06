@@ -62,7 +62,7 @@
   </section>
   <section class="col yt">
     <div class="head"><span class="bar"></span>YouTube
-      <input id="yt" placeholder="Finds your live chat automatically" aria-label="YouTube live link or video ID">
+      <input id="yt" placeholder="Paste live link" aria-label="YouTube live link or video ID">
     </div>
     <iframe id="yt-frame" title="YouTube live chat"></iframe>
   </section>
@@ -77,7 +77,6 @@
   // if the Kick column goes red, it has changed again.
   const KICK_WS = 'wss://ws-us2.pusher.com/app/34bf7a0ff419a2a775b9?protocol=7&client=js&version=8.4.0&flash=false';
   const DEFAULT_YT = 'DB9m1DPbIJU';
-  const YT_CHANNEL = new URLSearchParams(location.search).get('ytch') || 'UCVXy1PIOseCmcKPVbRgZC8A';   // youtube.com/@chowaobby
   const MAX = 250;
 
   // ---------- per-column feed with auto-scroll ----------
@@ -206,43 +205,15 @@
   function loadYt(id) {
     if (!id) return;
     ytInput.value = '';
-    ytInput.placeholder = 'Auto · or paste a link';
-    currentYt = id;
+    ytInput.placeholder = 'Paste new live link';
     ytFrame.src = `https://www.youtube.com/live_chat?v=${id}&embed_domain=${location.hostname || 'crossmind.ca'}&dark_theme=1`;
     try { localStorage.setItem('chowa-yt', id); } catch {}
   }
-  let currentYt = '';
   const tryYt = () => { const id = parseYt(ytInput.value); if (id) loadYt(id); };
   ytInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryYt(); });
   ytInput.addEventListener('paste', () => setTimeout(tryYt, 0));
   let saved = null; try { saved = localStorage.getItem('chowa-yt'); } catch {}
-  const forced = parseYt(new URLSearchParams(location.search).get('yt'));
-  loadYt(forced || saved || DEFAULT_YT);
-
-  // Auto-find the current live stream: a hidden, muted player of the channel's "live" embed
-  // reports which video is live right now. No API key needed. Checks again every 2 minutes,
-  // so a new stream's chat loads by itself. Pasting a link still works as a manual override.
-  const ytFind = document.createElement('div');
-  ytFind.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;top:0;overflow:hidden';
-  document.body.appendChild(ytFind);
-  let probe = null;
-  function findLive() {
-    if (forced || !window.YT || !YT.Player) return;
-    try { probe && probe.destroy(); } catch {}
-    const host = document.createElement('div'); ytFind.replaceChildren(host);
-    const frame = document.createElement('iframe');
-    frame.src = `https://www.youtube.com/embed/live_stream?channel=${YT_CHANNEL}&enablejsapi=1&mute=1&autoplay=0` +
-                `&origin=${encodeURIComponent(location.origin)}`;
-    host.appendChild(frame);
-    probe = new YT.Player(frame, { events: { onReady: e => {
-      let d = {}; try { d = e.target.getVideoData() || {}; } catch {}
-      const id = d.video_id || parseYt(e.target.getVideoUrl ? e.target.getVideoUrl() : '');
-      if (id && d.isLive !== false && id !== currentYt) loadYt(id);
-    } } });
-  }
-  window.onYouTubeIframeAPIReady = () => { findLive(); setInterval(findLive, 120000); };
-  const api = document.createElement('script'); api.src = 'https://www.youtube.com/iframe_api';
-  document.head.appendChild(api);
+  loadYt(parseYt(new URLSearchParams(location.search).get('yt')) || saved || DEFAULT_YT);
 
   // ---------- phone tabs ----------
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
