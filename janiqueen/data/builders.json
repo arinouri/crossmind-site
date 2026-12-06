@@ -803,7 +803,7 @@
   "phones": [
    "613-233-6030"
   ],
-  "sites": 99,
+  "sites": 95,
   "source": "manual",
   "website": "https://www.claridgehomes.com"
  },
@@ -1357,13 +1357,6 @@
   "name": "Gng Contracting Inc.",
   "sites": 1
  },
- "gorham": {
-  "checked": "2026-11-20",
-  "homes": 0,
-  "last": "2023-05",
-  "name": "The Gorham Group",
-  "sites": 1
- },
  "govan-brown-and-associates": {
   "checked": "2026-11-20",
   "homes": 0,
@@ -1614,7 +1607,7 @@
   "homes": 18,
   "last": "2019-09",
   "name": "Irontree Builders Inc.",
-  "sites": 2
+  "sites": 1
  },
  "ivory": {
   "checked": "2026-11-20",
@@ -2050,7 +2043,7 @@
   "homes": 29735,
   "last": "2023-11",
   "name": "Mattamy Limited",
-  "sites": 71,
+  "sites": 70,
   "source": "website",
   "website": "https://mattamyhomes.com"
  },
@@ -2191,7 +2184,7 @@
   "phones": [
    "613-230-7051"
   ],
-  "sites": 76,
+  "sites": 75,
   "source": "manual",
   "website": "https://www.minto.com/ottawa"
  },
