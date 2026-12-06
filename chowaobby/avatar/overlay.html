@@ -10,7 +10,7 @@
     size=100     character height in px
     bottom=0     lift characters off the bottom edge (px)
     max=10       most characters on screen at once
-    test=1       fake chatters, to preview the look
+    test=1       fake chatters for 2 minutes, to preview the look
     debug=1      show connection lights in the corner
     sb=8080      Streamer.bot WebSocket port for YouTube chat (sb=0 turns it off)
     twitch=chowaobby  kick=89466493 (Kick chatroom id)
@@ -292,7 +292,9 @@
     const names = ['ranchiralph', 'sleepyfrog', 'xXangelXx', 'mochi_bun', 'grimtacos', 'kai.2007', 'luvchowa', 'pixelpriest'];
     const lines = ['hiii chowa', 'W stream fr', 'LMAOOO', 'did u see that', 'first time here 👀', 'she is cooking rn', 'chat is this real', 'gg', 'can u say hi to me pls'];
     let n = 0;
-    setInterval(() => {
+    const stopAt = Date.now() + 120000;                 // preview mode switches itself off after 2 minutes
+    const t = setInterval(() => {
+      if (Date.now() > stopAt) return clearInterval(t);
       const p = ['tw', 'kk', 'yt'][n % 3], u = names[Math.floor(Math.random() * names.length)];
       const l = n % 9 === 4 ? '!avatar ' + A.encode(A.random()) : lines[Math.floor(Math.random() * lines.length)];
       onChat(p, u, Array.from(l), l); n++;
