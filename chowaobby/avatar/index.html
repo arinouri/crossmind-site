@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your chowaobby chat character</title>
+<meta name="description" content="Build your little character. It pops up on chowaobby's stream every time you chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0b0c; --card:#141416; --line:#2a2a2e; --text:#f2f2f2; --dim:#8b8b92; --hi:#ff6fb5; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { min-height:100vh; background:
+    radial-gradient(circle at 15% 10%, #ffffff0d 0 1px, transparent 2px) 0 0/38px 38px,
+    radial-gradient(circle at 70% 60%, #ffffff09 0 1px, transparent 2px) 0 0/53px 53px, var(--bg); }
+  header { text-align:center; padding:22px 16px 6px; }
+  header h1 { margin:0; font:400 56px/1 "Pinyon Script", cursive; letter-spacing:.5px; }
+  header p { margin:6px 0 0; color:var(--dim); font-family:"Special Elite", monospace; }
+  main { max-width:1040px; margin:0 auto; padding:14px 16px 40px; display:grid; grid-template-columns:360px 1fr; gap:18px; align-items:start;
+         grid-template-areas:"stage editor" "code editor"; grid-template-rows:auto 1fr; }
+  .stage { grid-area:stage; } .editor { grid-area:editor; } .codecard { grid-area:code; padding:0 18px 18px; margin-top:-18px; border-top:0; border-radius:0 0 16px 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; }
+  .stage { padding:18px; text-align:center; border-bottom:0; border-radius:16px 16px 0 0; }
+  .scene { position:relative; height:330px; display:flex; align-items:flex-end; justify-content:center;
+           border-radius:12px; background:linear-gradient(#1b1b1f, #101012); border:1px solid var(--line); overflow:hidden; }
+  .scene .floor { position:absolute; left:0; right:0; bottom:0; height:28px; background:#0b0b0c; border-top:1px dashed #333; }
+  .me { position:relative; z-index:1; margin-bottom:6px; width:180px; animation:bob 2.4s ease-in-out infinite; }
+  .me svg { width:100%; height:auto; display:block; }
+  @keyframes bob { 50% { transform:translateY(-4px); } }
+  .tag { position:absolute; z-index:2; bottom:4px; left:50%; transform:translateX(-50%); font:12px "Special Elite", monospace;
+         background:#000; color:#fff; padding:1px 8px; border-radius:6px; border:1px solid #444; white-space:nowrap; }
+  .bubble { position:absolute; z-index:3; left:50%; top:16px; transform:translateX(-50%); max-width:86%;
+            background:#fff; color:#111; border:2.5px solid #111; border-radius:14px; padding:8px 12px;
+            font:16px/1.3 "Special Elite", "Courier New", monospace; text-align:left; box-shadow:3px 3px 0 #111; }
+  .bubble::after { content:""; position:absolute; left:50%; bottom:-11px; width:16px; height:16px; background:#fff;
+                   border-right:2.5px solid #111; border-bottom:2.5px solid #111; transform:translateX(-50%) rotate(45deg); }
+  .caret { display:inline-block; width:2px; height:1em; background:#111; vertical-align:-2px; margin-left:1px; animation:blink .8s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .row { display:flex; gap:8px; margin-top:12px; }
+  button { font:inherit; cursor:pointer; }
+  .btn { flex:1; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#1d1d21; color:var(--text); font-weight:600; }
+  .btn:hover { border-color:#555; }
+  .code { margin-top:16px; padding:14px; border-radius:12px; border:2px dashed #444; background:#0e0e10; }
+  .code small { display:block; color:var(--dim); margin-bottom:6px; }
+  .cmd { font:22px "Special Elite", monospace; letter-spacing:.5px; user-select:all; word-break:break-all; }
+  .copy { margin-top:10px; width:100%; padding:12px; border:0; border-radius:10px; background:#fff; color:#111; font-weight:700; font-size:16px; }
+  .copy.done { background:#3fd17a; }
+  .how { margin:12px 0 0; padding:0; list-style:none; text-align:left; color:var(--dim); font-size:13.5px; }
+  .how li { margin:5px 0; padding-left:22px; position:relative; }
+  .how li b { color:var(--text); font-weight:600; }
+  .how li::before { counter-increment:s; content:counter(s); position:absolute; left:0; top:1px; width:16px; height:16px; border-radius:50%;
+                    background:#2a2a2e; color:#fff; font-size:11px; text-align:center; line-height:16px; }
+  .how { counter-reset:s; }
+  .editor { padding:0 0 18px; overflow:hidden; }
+  .tabs { display:flex; gap:4px; overflow-x:auto; padding:12px 12px 0; border-bottom:1px solid var(--line); scrollbar-width:none; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tabs button { flex:none; background:none; border:0; color:var(--dim); padding:9px 12px 11px; font-weight:600; border-bottom:2px solid transparent; }
+  .tabs button.on { color:var(--text); border-bottom-color:var(--hi); }
+  .panel { padding:16px 16px 0; }
+  .label { font:13px "Special Elite", monospace; color:var(--dim); margin:4px 0 8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:10px; margin-bottom:16px; }
+  .opt { background:#1c1c20; border:2px solid #26262b; border-radius:12px; padding:6px 4px 4px; color:var(--dim); font-size:12px; }
+  .opt svg { width:100%; height:78px; display:block; }
+  .opt:hover { border-color:#4a4a52; }
+  .opt.on { border-color:var(--hi); color:var(--text); background:#241a20; }
+  .swatches { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:18px; }
+  .sw { width:38px; height:38px; border-radius:50%; border:3px solid #26262b; outline:0; }
+  .sw.on { border-color:#fff; box-shadow:0 0 0 2px var(--hi); }
+  footer { text-align:center; color:#55555c; font-size:12px; padding:0 16px 30px; }
+  @media (max-width: 820px) {
+    header h1 { font-size:46px; }
+    main { grid-template-columns:1fr; grid-template-areas:"stage" "editor" "code"; }
+    .stage, .codecard { border:1px solid var(--line); border-radius:16px; margin:0; }
+    .codecard { padding-top:2px; }
+    .scene { height:270px; } .me { width:150px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>chowaobby</h1>
+  <p>make your little chat character</p>
+</header>
+<main>
+  <section class="card stage">
+    <div class="scene">
+      <div class="bubble" id="bubble"><span id="say"></span><span class="caret"></span></div>
+      <div class="me" id="me"></div>
+      <div class="floor"></div>
+      <div class="tag">you</div>
+    </div>
+    <div class="row">
+      <button class="btn" id="rand">🎲 Randomize</button>
+      <button class="btn" id="undo" disabled>↩ Undo</button>
+    </div>
+  </section>
+  <section class="card codecard">
+    <div class="code">
+      <small>Send this in chowaobby's live chat:</small>
+      <div class="cmd" id="cmd">!avatar …</div>
+      <button class="copy" id="copy">Copy</button>
+      <ol class="how">
+        <li>Build your character, then hit <b>Copy</b>.</li>
+        <li>Paste it in chat on <b>Twitch, Kick or YouTube</b> while she's live.</li>
+        <li>From then on your character pops up and says <b>every message</b> you send.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="card editor">
+    <nav class="tabs" id="tabs"></nav>
+    <div class="panel" id="panel"></div>
+  </section>
+</main>
+<footer>Chat on more than one site? Send the same code on each one. Want a new look? Change it here and send the new code.</footer>
+
+<script src="avatar.js"></script>
+<script>
+(() => {
+  const A = window.ChowaAvatar;
+  const SLOT = Object.fromEntries(A.SLOTS.map(s => [s.id, s]));
+  const FACE = '12 21 76 68', TOP = '-2 -24 104 112', BODY = '8 52 84 72';
+  const TABS = [
+    { name: 'Face', parts: [['skin'], ['head', FACE]] },
+    { name: 'Eyes', parts: [['eyes', FACE]] },
+    { name: 'Mouth', parts: [['mouth', FACE]] },
+    { name: 'Mustache', parts: [['fhair', FACE], ['hairc']] },
+    { name: 'Hair', parts: [['hair', TOP], ['hairc']] },
+    { name: 'Hat', parts: [['hat', TOP], ['hatc']] },
+    { name: 'Outfit', parts: [['outfit', BODY], ['outc']] },
+    { name: 'Extras', parts: [['extra', FACE]] },
+  ];
+
+  let look = null, undoStack = [], tab = 0;
+  const fromHash = A.decode(location.hash.slice(1));
+  let saved = null; try { saved = A.decode(localStorage.getItem('chowa-avatar')); } catch {}
+  look = fromHash || saved || A.random();
+
+  const $ = id => document.getElementById(id);
+  const tabsEl = $('tabs'), panel = $('panel');
+
+  function set(next, record = true) {
+    if (record) { undoStack.push(look); if (undoStack.length > 40) undoStack.shift(); }
+    look = next;
+    render();
+  }
+  function render() {
+    const code = A.encode(look);
+    $('me').innerHTML = A.svg(look);
+    $('cmd').textContent = '!avatar ' + code;
+    $('undo').disabled = !undoStack.length;
+    $('copy').textContent = 'Copy'; $('copy').classList.remove('done');
+    try { localStorage.setItem('chowa-avatar', code); } catch {}
+    window.history.replaceState(null, '', '#' + code);
+    drawPanel();
+  }
+  function drawTabs() {
+    tabsEl.innerHTML = '';
+    TABS.forEach((t, i) => {
+      const b = document.createElement('button');
+      b.textContent = t.name; b.className = i === tab ? 'on' : '';
+      b.onclick = () => { tab = i; drawTabs(); drawPanel(); };
+      tabsEl.appendChild(b);
+    });
+  }
+  function drawPanel() {
+    panel.innerHTML = '';
+    for (const [id, vb] of TABS[tab].parts) {
+      const s = SLOT[id];
+      const lab = document.createElement('div'); lab.className = 'label'; lab.textContent = s.label; panel.appendChild(lab);
+      const box = document.createElement('div'); box.className = s.colors ? 'swatches' : 'grid';
+      for (let k = 0; k < s.n; k++) {
+        const b = document.createElement('button');
+        if (s.colors) {
+          b.className = 'sw' + (look[id] === k ? ' on' : ''); b.style.background = s.colors[k]; b.title = s.label;
+          b.setAttribute('aria-label', s.label + ' ' + (k + 1));
+        } else {
+          b.className = 'opt' + (look[id] === k ? ' on' : '');
+          b.innerHTML = A.svg(Object.assign({}, look, { [id]: k }), { viewBox: vb }) + '<div>' + s.names[k] + '</div>';
+        }
+        b.onclick = () => { if (look[id] !== k) set(Object.assign({}, look, { [id]: k })); };
+        box.appendChild(b);
+      }
+      panel.appendChild(box);
+    }
+  }
+
+  $('rand').onclick = () => set(A.random());
+  $('undo').onclick = () => { if (undoStack.length) set(undoStack.pop(), false); };
+  $('copy').onclick = async () => {
+    const text = $('cmd').textContent;
+    try { await navigator.clipboard.writeText(text); }
+    catch { const r = document.createRange(); r.selectNodeContents($('cmd')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
+    $('copy').textContent = 'Copied! Now paste it in chat'; $('copy').classList.add('done');
+  };
+
+  // little typewriter demo in the preview
+  const LINES = ['hiii chat', 'this is me btw', 'W stream', 'chowa say hi to me', 'ok i look sick', 'first time here 👀'];
+  let li = 0;
+  function typeLine() {
+    const say = $('say'), txt = Array.from(LINES[li++ % LINES.length]);
+    say.textContent = ''; let i = 0;
+    const t = setInterval(() => {
+      say.textContent += txt[i++];
+      if (i >= txt.length) { clearInterval(t); setTimeout(typeLine, 2200); }
+    }, 70);
+  }
+
+  drawTabs(); render(); typeLine();
+})();
+</script>
+</body>
+</html>

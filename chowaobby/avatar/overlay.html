@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>chowaobby · chat characters overlay</title>
+<!--
+  OBS: add a Browser source, URL https://crossmind.ca/chowaobby/avatar/overlay.html, width 1920, height 1080.
+  Options (add to the URL, e.g. overlay.html?size=110&test=1):
+    size=90      character height in px
+    bottom=0     lift characters off the bottom edge (px)
+    max=10       most characters on screen at once
+    test=1       fake chatters, to preview the look
+    debug=1      show connection lights in the corner
+    sb=8080      Streamer.bot WebSocket port for YouTube chat (sb=0 turns it off)
+    twitch=chowaobby  kick=89466493 (Kick chatroom id)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; height:100%; overflow:hidden; background:transparent; }
+  body { --h:90px; --font:20px; position:relative; font-family:"Special Elite", "Courier New", monospace; }
+  .char { position:absolute; bottom:calc(var(--bottom, 0px) + 4px); width:calc(var(--h) * .72); transform:translate(-50%, 130%);
+          transition:transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+  .char.in { transform:translate(-50%, 0); }
+  .char.out { transition:transform .5s cubic-bezier(.6, -0.4, .8, .4); transform:translate(-50%, 130%); }
+  .body { height:var(--h); }
+  .body svg { height:100%; width:auto; display:block; margin:0 auto; overflow:visible; }
+  .char.talk .body { animation:talk .34s ease-in-out infinite alternate; }
+  @keyframes talk { from { transform:translateY(0) rotate(-1.5deg); } to { transform:translateY(-3px) rotate(1.5deg); } }
+  .tag { position:relative; left:50%; transform:translateX(-50%); width:max-content; margin-top:-2px; white-space:nowrap;
+         font-size:calc(var(--font) * .6); line-height:1; color:#fff; background:#000c; padding:2px 6px 3px; border-radius:5px;
+         border:1px solid #ffffff33; display:flex; align-items:center; gap:4px; }
+  .tag i { width:6px; height:6px; border-radius:50%; flex:none; }
+  .bubble { position:absolute; bottom:calc(var(--h) + var(--font) * .6 + 22px); left:50%; width:max-content; max-width:330px;
+            background:#fff; color:#111; border:2.5px solid #111; border-radius:14px; padding:7px 11px 8px;
+            font-size:var(--font); line-height:1.25; box-shadow:3px 3px 0 #111; overflow-wrap:anywhere;
+            transform:translateX(calc(-50% + var(--shift, 0px))) scale(.6); transform-origin:50% 100%; opacity:0;
+            transition:opacity .18s, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+  .bubble.show { opacity:1; transform:translateX(calc(-50% + var(--shift, 0px))) scale(1); }
+  .bubble::after { content:""; position:absolute; left:calc(50% - var(--shift, 0px)); bottom:-10px; width:14px; height:14px; background:#fff;
+                   border-right:2.5px solid #111; border-bottom:2.5px solid #111; transform:translateX(-50%) rotate(45deg); }
+  .bubble .ghost { visibility:hidden; }
+  .bubble .live { position:absolute; left:11px; right:11px; top:7px; }
+  .bubble .caret { display:inline-block; width:2px; height:.95em; background:#111; vertical-align:-2px; margin-left:1px; animation:blink .7s steps(1) infinite; }
+  .bubble.done .caret { display:none; }
+  @keyframes blink { 50% { opacity:0; } }
+  .emote { height:1.35em; vertical-align:middle; margin:-.2em 0; }
+  #dbg { position:fixed; top:8px; left:8px; display:none; gap:10px; font:12px system-ui, sans-serif; color:#fff; background:#000a; padding:5px 9px; border-radius:6px; }
+  #dbg span::before { content:"●"; margin-right:4px; color:#777; } #dbg .on::before { color:#3ad15a; } #dbg .err::before { color:#e5484d; }
+</style>
+</head>
+<body>
+<div id="dbg"><span id="d-tw">Twitch</span><span id="d-kk">Kick</span><span id="d-yt">YouTube (Streamer.bot)</span></div>
+<script src="avatar.js"></script>
+<script>
+(() => {
+  const A = window.ChowaAvatar;
+  const Q = new URLSearchParams(location.search);
+  const num = (k, d) => { const v = parseFloat(Q.get(k)); return Number.isFinite(v) ? v : d; };
+  const CFG = {
+    twitch: (Q.get('twitch') || 'chowaobby').toLowerCase(),
+    kickRoom: Q.get('kick') || '89466493',
+    kickWs: 'wss://ws-us2.pusher.com/app/34bf7a0ff419a2a775b9?protocol=7&client=js&version=8.4.0&flash=false',
+    sb: num('sb', 8080),
+    size: num('size', 90),
+    bottom: num('bottom', 0),
+    max: num('max', 10),
+    test: Q.get('test') === '1',
+  };
+  document.body.style.setProperty('--h', CFG.size + 'px');
+  document.body.style.setProperty('--font', Math.round(Math.max(14, CFG.size * 0.22)) + 'px');
+  document.body.style.setProperty('--bottom', CFG.bottom + 'px');
+  if (Q.get('debug') === '1') document.getElementById('dbg').style.display = 'flex';
+  const light = (p, cls) => { const el = document.getElementById('d-' + p); if (el) el.className = cls; };
+
+  const BOTS = new Set(['nightbot', 'streamelements', 'streamlabs', 'moobot', 'fossabot', 'wizebot', 'sery_bot', 'botrix', 'botrixoficial', 'kicbot', 'streamerbot', 'soundalerts', 'blerp']);
+  const PCOL = { tw: '#a970ff', kk: '#53fc18', yt: '#ff4e45', test: '#ffd84a' };
+
+  // ---------- saved looks (kept in OBS's browser storage) ----------
+  let looks = {};
+  try { looks = JSON.parse(localStorage.getItem('chowa-looks') || '{}') || {}; } catch {}
+  const saveLooks = () => { try { localStorage.setItem('chowa-looks', JSON.stringify(looks)); } catch {} };
+  const keyOf = (p, user) => p + ':' + String(user).toLowerCase();
+  const lookFor = (p, user) => (looks[keyOf(p, user)] && A.decode(looks[keyOf(p, user)])) || A.random(keyOf(p, user));
+
+  // ---------- characters on screen ----------
+  const chars = new Map();          // key -> char
+  const W = () => window.innerWidth;
+
+  function pickX() {
+    const margin = CFG.size * 0.7, w = W();
+    const taken = [...chars.values()].map(c => c.x);
+    let best = margin + Math.random() * (w - 2 * margin), bestD = -1;
+    for (let i = 0; i < 40; i++) {
+      const x = margin + Math.random() * (w - 2 * margin);
+      const d = taken.length ? Math.min(...taken.map(t => Math.abs(t - x))) : 1e9;
+      if (d > bestD) { bestD = d; best = x; }
+    }
+    return best;
+  }
+
+  function makeChar(key, p, user, look) {
+    const el = document.createElement('div');
+    el.className = 'char';
+    const x = pickX();
+    el.style.left = x + 'px';
+    el.innerHTML = `<div class="bubble"><span class="ghost"></span><span class="live"></span></div><div class="body"></div><div class="tag"><i></i><b></b></div>`;
+    el.querySelector('.body').innerHTML = A.svg(look);
+    el.querySelector('.tag i').style.background = PCOL[p] || '#fff';
+    el.querySelector('.tag b').textContent = user;
+    el.querySelector('.tag b').style.fontWeight = 'normal';
+    document.body.appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
+    const c = { key, el, x, queue: [], busy: false, last: Date.now(), leaveT: 0 };
+    chars.set(key, c);
+    return c;
+  }
+  function leave(c) {
+    if (!chars.has(c.key) || chars.get(c.key) !== c) return;
+    chars.delete(c.key);
+    c.el.classList.remove('in'); c.el.classList.add('out');
+    setTimeout(() => c.el.remove(), 700);
+  }
+  function makeRoom() {
+    while (chars.size >= CFG.max) {
+      const list = [...chars.values()].sort((a, b) => (a.busy - b.busy) || (a.last - b.last));
+      leave(list[0]);
+    }
+  }
+
+  // tokens: strings (single characters) and {img}
+  function say(c, tokens) {
+    c.last = Date.now();
+    clearTimeout(c.leaveT);
+    if (c.busy) { if (c.queue.length < 3) c.queue.push(tokens); return; }
+    c.busy = true;
+    const bubble = c.el.querySelector('.bubble'), ghost = bubble.querySelector('.ghost'), live = bubble.querySelector('.live');
+    ghost.textContent = ''; live.textContent = '';
+    bubble.classList.remove('done');
+    const nodes = tokens.map(t => {
+      if (typeof t === 'string') return document.createTextNode(t);
+      const i = new Image(); i.className = 'emote'; i.src = t.img; i.alt = t.alt || ''; return i;
+    });
+    nodes.forEach(n => ghost.appendChild(n.cloneNode()));
+    // keep the bubble on screen near the edges
+    bubble.style.setProperty('--shift', '0px');
+    const bw = Math.min(bubble.offsetWidth || 200, 360), half = bw / 2, pad = 10;
+    let shift = 0;
+    if (c.x - half < pad) shift = pad - (c.x - half);
+    if (c.x + half > W() - pad) shift = (W() - pad) - (c.x + half);
+    bubble.style.setProperty('--shift', shift + 'px');
+    const caret = document.createElement('span'); caret.className = 'caret';
+    live.appendChild(caret);
+    bubble.classList.add('show');
+    c.el.classList.add('talk');
+    const speed = Math.max(16, Math.min(55, 2400 / Math.max(1, nodes.length)));
+    let i = 0;
+    const t = setInterval(() => {
+      if (i >= nodes.length) {
+        clearInterval(t);
+        bubble.classList.add('done'); c.el.classList.remove('talk');
+        const hold = Math.min(7000, 2600 + 45 * nodes.length);
+        setTimeout(() => {
+          bubble.classList.remove('show');
+          c.busy = false; c.last = Date.now();
+          if (c.queue.length) setTimeout(() => say(c, c.queue.shift()), 250);
+          else c.leaveT = setTimeout(() => leave(c), 1800);
+        }, hold);
+        return;
+      }
+      live.insertBefore(nodes[i++], caret);
+    }, speed);
+  }
+
+  function textTokens(s) { return Array.from(s); }
+  function clip(tokens, n = 140) { return tokens.length > n ? tokens.slice(0, n - 1).concat(['…']) : tokens; }
+
+  function onChat(p, user, tokens, raw) {
+    if (!user || BOTS.has(String(user).toLowerCase())) return;
+    raw = (raw || '').trim();
+    const key = keyOf(p, user);
+    const cmd = raw.match(/^!avatar\b\s*([0-9a-z]*)/i);
+    if (cmd) {
+      const code = cmd[1].toLowerCase();
+      let line;
+      if (A.decode(code)) { looks[key] = code; saveLooks(); line = '✨ new look!'; }
+      else line = code ? "hmm, that code didn't work" : 'make me at crossmind.ca/chowaobby/avatar';
+      const old = chars.get(key); if (old) leave(old);
+      makeRoom();
+      setTimeout(() => say(makeChar(key, p, user, lookFor(p, user)), textTokens(line)), old ? 550 : 0);
+      return;
+    }
+    if (raw.startsWith('!')) return;                    // other bot commands stay quiet
+    if (!tokens.length) return;
+    let c = chars.get(key);
+    if (!c) { makeRoom(); c = makeChar(key, p, user, lookFor(p, user)); setTimeout(() => say(c, clip(tokens)), 380); }
+    else say(c, clip(tokens));
+  }
+
+  // ---------- Twitch ----------
+  function twitchTokens(text, tag) {
+    const chars = Array.from(text);
+    if (!tag) return chars;
+    const ranges = [];
+    tag.split('/').forEach(part => { const [id, pos] = part.split(':'); (pos || '').split(',').forEach(r => { const [a, b] = r.split('-').map(Number); if (Number.isFinite(a)) ranges.push({ id, a, b }); }); });
+    ranges.sort((x, y) => x.a - y.a);
+    const out = []; let i = 0;
+    for (const r of ranges) {
+      out.push(...chars.slice(i, r.a));
+      out.push({ img: `https://static-cdn.jtvnw.net/emoticons/v2/${encodeURIComponent(r.id)}/default/dark/2.0`, alt: chars.slice(r.a, r.b + 1).join('') });
+      i = r.b + 1;
+    }
+    return out.concat(chars.slice(i));
+  }
+  function twitch() {
+    const ws = new WebSocket('wss://irc-ws.chat.twitch.tv:443');
+    ws.onopen = () => {
+      ws.send('CAP REQ :twitch.tv/tags');
+      ws.send('PASS SCHMOOPIIE');                            // Twitch's standard anonymous read-only login, not a secret
+      ws.send('NICK justinfan' + Math.floor(Math.random() * 80000 + 1000));
+      ws.send('JOIN #' + CFG.twitch);
+      light('tw', 'on');
+    };
+    ws.onmessage = e => {
+      for (const line of e.data.split('\r\n')) {
+        if (line.startsWith('PING')) { ws.send('PONG :tmi.twitch.tv'); continue; }
+        const m = line.match(/^@(\S+) :(\w+)!\S+ PRIVMSG #\w+ :(.*)$/);
+        if (!m) continue;
+        const tags = Object.fromEntries(m[1].split(';').map(kv => kv.split('=')));
+        let text = m[3];
+        if (text.startsWith('\u0001ACTION ')) text = text.slice(8, -1);
+        onChat('tw', tags['display-name'] || m[2], twitchTokens(text, tags.emotes), text);
+      }
+    };
+    ws.onclose = () => { light('tw', 'err'); setTimeout(twitch, 3000); };
+  }
+
+  // ---------- Kick ----------
+  function kickTokens(s) {
+    const out = []; let last = 0;
+    s.replace(/\[emote:(\d+):([^\]]*)\]/g, (m, id, name, at) => {
+      out.push(...Array.from(s.slice(last, at)));
+      out.push({ img: `https://files.kick.com/emotes/${id}/fullsize`, alt: name });
+      last = at + m.length; return m;
+    });
+    return out.concat(Array.from(s.slice(last)));
+  }
+  function kick() {
+    const ws = new WebSocket(CFG.kickWs);
+    let ping;
+    ws.onmessage = e => {
+      let msg; try { msg = JSON.parse(e.data); } catch { return; }
+      if (msg.event === 'pusher:connection_established') {
+        ws.send(JSON.stringify({ event: 'pusher:subscribe', data: { auth: '', channel: `chatrooms.${CFG.kickRoom}.v2` } }));
+        ping = setInterval(() => ws.send(JSON.stringify({ event: 'pusher:ping', data: {} })), 60000);
+      } else if (msg.event === 'pusher_internal:subscription_succeeded') light('kk', 'on');
+      else if (msg.event === 'pusher:error') light('kk', 'err');
+      else if (msg.event === 'App\\Events\\ChatMessageEvent') {
+        let d; try { d = JSON.parse(msg.data); } catch { return; }
+        const text = d.content || '';
+        onChat('kk', d.sender?.username, kickTokens(text), text.replace(/\[emote:\d+:([^\]]*)\]/g, '$1'));
+      }
+    };
+    ws.onclose = () => { clearInterval(ping); light('kk', 'err'); setTimeout(kick, 5000); };
+  }
+
+  // ---------- YouTube, through Streamer.bot on the streaming PC ----------
+  function streamerbot() {
+    if (!CFG.sb) return;
+    let ws; try { ws = new WebSocket(`ws://127.0.0.1:${CFG.sb}/`); } catch { return; }
+    ws.onopen = () => {
+      ws.send(JSON.stringify({ request: 'Subscribe', id: 'chowa-avatars', events: { YouTube: ['Message'] } }));
+      light('yt', 'on');
+    };
+    ws.onmessage = e => {
+      let d; try { d = JSON.parse(e.data); } catch { return; }
+      if (!d.event || d.event.source !== 'YouTube' || d.event.type !== 'Message' || !d.data) return;
+      const x = d.data;
+      let text = x.message; if (text && typeof text === 'object') text = text.message || text.text || '';
+      text = String(text || x.text || '');
+      const user = (x.user && (x.user.name || x.user.display || x.user.login)) || x.userName || x.displayName;
+      onChat('yt', user, Array.from(text), text);
+    };
+    ws.onclose = () => { light('yt', 'err'); setTimeout(streamerbot, 15000); };
+  }
+
+  // ---------- preview mode ----------
+  function test() {
+    const names = ['ranchiralph', 'sleepyfrog', 'xXangelXx', 'mochi_bun', 'grimtacos', 'kai.2007', 'luvchowa', 'pixelpriest'];
+    const lines = ['hiii chowa', 'W stream fr', 'LMAOOO', 'did u see that', 'first time here 👀', 'she is cooking rn', 'chat is this real', 'gg', 'can u say hi to me pls'];
+    let n = 0;
+    setInterval(() => {
+      const p = ['tw', 'kk', 'yt'][n % 3], u = names[Math.floor(Math.random() * names.length)];
+      const l = n % 9 === 4 ? '!avatar ' + A.encode(A.random()) : lines[Math.floor(Math.random() * lines.length)];
+      onChat(p, u, Array.from(l), l); n++;
+    }, 1700);
+  }
+
+  twitch(); kick(); streamerbot();
+  if (CFG.test) test();
+  window.chowaSay = (user, text, p = 'tw') => onChat(p, user, Array.from(text), text);   // for testing from OBS's "Interact"
+})();
+</script>
+</body>
+</html>
