@@ -206,14 +206,41 @@
     if (!id) return;
     ytInput.value = '';
     ytInput.placeholder = 'Paste new live link';
+    currentYt = id;
     ytFrame.src = `https://www.youtube.com/live_chat?v=${id}&embed_domain=${location.hostname || 'crossmind.ca'}&dark_theme=1`;
     try { localStorage.setItem('chowa-yt', id); } catch {}
   }
+  let currentYt = '';
   const tryYt = () => { const id = parseYt(ytInput.value); if (id) loadYt(id); };
   ytInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryYt(); });
   ytInput.addEventListener('paste', () => setTimeout(tryYt, 0));
   let saved = null; try { saved = localStorage.getItem('chowa-yt'); } catch {}
-  loadYt(parseYt(new URLSearchParams(location.search).get('yt')) || saved || DEFAULT_YT);
+  const forcedYt = parseYt(new URLSearchParams(location.search).get('yt'));
+  loadYt(forcedYt || saved || DEFAULT_YT);
+
+  // Auto: on the streaming PC, ask Streamer.bot (already signed in to YouTube) for the current
+  // YouTube broadcast, using the "Multistream Title Updater | Fetch Broadcasts" action it has.
+  // Checks every minute, so a new stream's chat loads by itself. Anywhere Streamer.bot isn't
+  // running (e.g. a phone), it quietly does nothing and the paste box works as before.
+  function streamerbot() {
+    if (forcedYt) return;
+    let ws, timer;
+    try { ws = new WebSocket('ws://127.0.0.1:8080/'); } catch { return; }
+    const ask = () => ws.readyState === 1 && ws.send(JSON.stringify({
+      request: 'DoAction', id: 'chowa-yt', action: { name: 'Multistream Title Updater | Fetch Broadcasts' }, args: {} }));
+    ws.onopen = () => {
+      ws.send(JSON.stringify({ request: 'Subscribe', id: 'chowa-sub', events: { General: ['Custom'] } }));
+      ask(); timer = setInterval(ask, 60000);
+    };
+    ws.onmessage = e => {
+      let d; try { d = JSON.parse(e.data); } catch { return; }
+      if (d && !d.broadcastList && d.data) { d = d.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch { return; } } }
+      const yt = ((d && d.broadcastList) || []).filter(b => b.platform === 'youtube' && /^[\w-]{11}$/.test(b.id || ''));
+      if (yt.length && yt[0].id !== currentYt) loadYt(yt[0].id);
+    };
+    ws.onclose = () => { clearInterval(timer); setTimeout(streamerbot, 30000); };
+  }
+  streamerbot();
 
   // ---------- phone tabs ----------
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
