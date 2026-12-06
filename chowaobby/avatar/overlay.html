@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>chowaobby · chat characters overlay</title>
+<title>chowaobby · chat cows overlay</title>
 <!--
   OBS: add a Browser source, URL https://crossmind.ca/chowaobby/avatar/overlay.html, width 1920, height 1080.
   Options (add to the URL, e.g. overlay.html?size=110&test=1):
-    size=90      character height in px
+    size=100     character height in px
     bottom=0     lift characters off the bottom edge (px)
     max=10       most characters on screen at once
     test=1       fake chatters, to preview the look
@@ -21,11 +21,11 @@
 <style>
   html, body { margin:0; height:100%; overflow:hidden; background:transparent; }
   body { --h:90px; --font:20px; position:relative; font-family:"Special Elite", "Courier New", monospace; }
-  .char { position:absolute; bottom:calc(var(--bottom, 0px) + 4px); width:calc(var(--h) * .72); transform:translate(-50%, 130%);
+  .char { position:absolute; bottom:calc(var(--bottom, 0px) + 4px); width:calc(var(--h) * 1.04); transform:translate(-50%, 130%);
           transition:transform .45s cubic-bezier(.3, 1.6, .5, 1); }
   .char.in { transform:translate(-50%, 0); }
   .char.out { transition:transform .5s cubic-bezier(.6, -0.4, .8, .4); transform:translate(-50%, 130%); }
-  .body { height:var(--h); }
+  .body { height:var(--h); margin-bottom:-6%; }
   .body svg { height:100%; width:auto; display:block; margin:0 auto; overflow:visible; }
   .char.talk .body { animation:talk .34s ease-in-out infinite alternate; }
   @keyframes talk { from { transform:translateY(0) rotate(-1.5deg); } to { transform:translateY(-3px) rotate(1.5deg); } }
@@ -33,7 +33,7 @@
          font-size:calc(var(--font) * .6); line-height:1; color:#fff; background:#000c; padding:2px 6px 3px; border-radius:5px;
          border:1px solid #ffffff33; display:flex; align-items:center; gap:4px; }
   .tag i { width:6px; height:6px; border-radius:50%; flex:none; }
-  .bubble { position:absolute; bottom:calc(var(--h) + var(--font) * .6 + 22px); left:50%; width:max-content; max-width:330px;
+  .bubble { position:absolute; bottom:calc(var(--h) * .9 + var(--font) * .6 + 12px); left:50%; width:max-content; max-width:330px;
             background:#fff; color:#111; border:2.5px solid #111; border-radius:14px; padding:7px 11px 8px;
             font-size:var(--font); line-height:1.25; box-shadow:3px 3px 0 #111; overflow-wrap:anywhere;
             transform:translateX(calc(-50% + var(--shift, 0px))) scale(.6); transform-origin:50% 100%; opacity:0;
@@ -64,13 +64,14 @@
     kickRoom: Q.get('kick') || '89466493',
     kickWs: 'wss://ws-us2.pusher.com/app/34bf7a0ff419a2a775b9?protocol=7&client=js&version=8.4.0&flash=false',
     sb: num('sb', 8080),
-    size: num('size', 90),
+    size: num('size', 100),
     bottom: num('bottom', 0),
     max: num('max', 10),
     test: Q.get('test') === '1',
   };
   document.body.style.setProperty('--h', CFG.size + 'px');
-  document.body.style.setProperty('--font', Math.round(Math.max(14, CFG.size * 0.22)) + 'px');
+  document.body.style.setProperty('--font', Math.round(Math.max(14, CFG.size * 0.2)) + 'px');
+  A.files().forEach(f => { const i = new Image(); i.src = f; });            // preload every part
   document.body.style.setProperty('--bottom', CFG.bottom + 'px');
   if (Q.get('debug') === '1') document.getElementById('dbg').style.display = 'flex';
   const light = (p, cls) => { const el = document.getElementById('d-' + p); if (el) el.className = cls; };
@@ -90,7 +91,7 @@
   const W = () => window.innerWidth;
 
   function pickX() {
-    const margin = CFG.size * 0.7, w = W();
+    const margin = CFG.size * 0.8, w = W();
     const taken = [...chars.values()].map(c => c.x);
     let best = margin + Math.random() * (w - 2 * margin), bestD = -1;
     for (let i = 0; i < 40; i++) {
@@ -186,7 +187,7 @@
       const code = cmd[1].toLowerCase();
       let line;
       if (A.decode(code)) { looks[key] = code; saveLooks(); line = '✨ new look!'; }
-      else line = code ? "hmm, that code didn't work" : 'make me at crossmind.ca/chowaobby/avatar';
+      else line = code ? "hmm, that code didn't work" : 'make ur cow at crossmind.ca/chowaobby/avatar';
       const old = chars.get(key); if (old) leave(old);
       makeRoom();
       setTimeout(() => say(makeChar(key, p, user, lookFor(p, user)), textTokens(line)), old ? 550 : 0);
