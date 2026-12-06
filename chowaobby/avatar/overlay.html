@@ -25,8 +25,8 @@
           transition:transform .45s cubic-bezier(.3, 1.6, .5, 1); }
   .char.in { transform:translate(-50%, 0); }
   .char.out { transition:transform .5s cubic-bezier(.6, -0.4, .8, .4); transform:translate(-50%, 130%); }
-  .body { height:var(--h); margin-bottom:-6%; }
-  .body svg { height:100%; width:auto; display:block; margin:0 auto; overflow:visible; }
+  .body { position:relative; width:var(--h); height:var(--h); margin:0 auto -6%; }
+  .body svg, .body img { height:100%; width:100%; display:block; margin:0 auto; overflow:visible; }
   .char.talk .body { animation:talk .34s ease-in-out infinite alternate; }
   @keyframes talk { from { transform:translateY(0) rotate(-1.5deg); } to { transform:translateY(-3px) rotate(1.5deg); } }
   .tag { position:relative; left:50%; transform:translateX(-50%); width:max-content; margin-top:-2px; white-space:nowrap;
@@ -54,9 +54,12 @@
 <body>
 <div id="dbg"><span id="d-tw">Twitch</span><span id="d-kk">Kick</span><span id="d-yt">YouTube (Streamer.bot)</span></div>
 <script src="avatar.js"></script>
+<script src="assets/chowaobbies-v1/manifest-browser.js"></script>
+<script src="assets/chowaobbies-v1/runtime.js"></script>
 <script>
 (() => {
   const A = window.ChowaAvatar;
+  const R = window.ChowaobbiesRuntime(window.CHOWAOBBIES_MANIFEST, new URL('assets/chowaobbies-v1/', location.href));
   const Q = new URLSearchParams(location.search);
   const num = (k, d) => { const v = parseFloat(Q.get(k)); return Number.isFinite(v) ? v : d; };
   const CFG = {
@@ -84,7 +87,19 @@
   try { looks = JSON.parse(localStorage.getItem('chowa-looks') || '{}') || {}; } catch {}
   const saveLooks = () => { try { localStorage.setItem('chowa-looks', JSON.stringify(looks)); } catch {} };
   const keyOf = (p, user) => p + ':' + String(user).toLowerCase();
-  const lookFor = (p, user) => (looks[keyOf(p, user)] && A.decode(looks[keyOf(p, user)])) || A.random(keyOf(p, user));
+  function decodeLook(code) {
+    const layered = R.decodeCode(code);
+    if (layered) return { kind: 'layered', value: layered };
+    const legacy = A.decode(code);
+    return legacy ? { kind: 'legacy', value: legacy } : null;
+  }
+  const lookFor = (p, user) => decodeLook(looks[keyOf(p, user)]) || {
+    kind: 'layered', value: R.config(R.defaultFor(keyOf(p, user)))
+  };
+  function drawLook(target, look) {
+    if (look.kind === 'layered') R.render(target, look.value);
+    else target.innerHTML = A.svg(look.value);
+  }
 
   // ---------- characters on screen ----------
   const chars = new Map();          // key -> char
@@ -108,7 +123,7 @@
     const x = pickX();
     el.style.left = x + 'px';
     el.innerHTML = `<div class="bubble"><span class="ghost"></span><span class="live"></span></div><div class="body"></div><div class="tag"><i></i><b></b></div>`;
-    el.querySelector('.body').innerHTML = A.svg(look);
+    drawLook(el.querySelector('.body'), look);
     el.querySelector('.tag i').style.background = PCOL[p] || '#fff';
     el.querySelector('.tag b').textContent = user;
     el.querySelector('.tag b').style.fontWeight = 'normal';
@@ -186,7 +201,7 @@
     if (cmd) {
       const code = cmd[1].toLowerCase();
       let line;
-      if (A.decode(code)) { looks[key] = code; saveLooks(); line = '✨ new look!'; }
+      if (decodeLook(code)) { looks[key] = code; saveLooks(); line = '✨ new look!'; }
       else line = code ? "hmm, that code didn't work" : 'make ur cow at crossmind.ca/chowaobby/avatar';
       const old = chars.get(key); if (old) leave(old);
       makeRoom();
@@ -296,7 +311,7 @@
     const t = setInterval(() => {
       if (Date.now() > stopAt) return clearInterval(t);
       const p = ['tw', 'kk', 'yt'][n % 3], u = names[Math.floor(Math.random() * names.length)];
-      const l = n % 9 === 4 ? '!avatar ' + A.encode(A.random()) : lines[Math.floor(Math.random() * lines.length)];
+      const l = n % 9 === 4 ? '!avatar ' + R.encodeCode(R.config(R.chooseRandom())) : lines[Math.floor(Math.random() * lines.length)];
       onChat(p, u, Array.from(l), l); n++;
     }, 1700);
   }

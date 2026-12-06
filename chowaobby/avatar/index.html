@@ -29,8 +29,8 @@
   .scene { position:relative; height:330px; display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
            border-radius:14px; background:radial-gradient(ellipse at 50% 100%, #2a2230 0, #151518 65%); }
   .scene::after { content:""; position:absolute; left:12%; right:12%; bottom:20px; height:14px; border-radius:50%; background:#00000066; filter:blur(4px); }
-  .me { position:relative; z-index:1; width:240px; margin-bottom:12px; animation:bob 2.4s ease-in-out infinite; }
-  .me svg { width:100%; height:auto; display:block; }
+  .me { position:relative; z-index:1; width:240px; aspect-ratio:1; margin-bottom:12px; animation:bob 2.4s ease-in-out infinite; }
+  .me svg, .me img { width:100%; height:100%; display:block; }
   .me.pop { animation:pop .28s ease-out, bob 2.4s ease-in-out .28s infinite; }
   @keyframes bob { 50% { transform:translateY(-5px); } }
   @keyframes pop { 0% { transform:scale(.92); } 60% { transform:scale(1.05); } 100% { transform:scale(1); } }
@@ -56,6 +56,11 @@
 
   /* pickers */
   .pickers { padding:8px; }
+  .preset { padding:10px; border-bottom:1px solid var(--line); }
+  .preset label { display:block; margin:0 0 6px; color:var(--dim); font:12px "Special Elite", monospace; }
+  .preset select { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#1c1c20; color:var(--text); font:inherit; }
+  .legacy-note { display:none; margin:0 10px 8px; padding:9px 10px; border:1px solid #6b4b24; border-radius:10px; background:#2a2116; color:#ffd9a8; font-size:12px; }
+  .legacy-note.show { display:block; }
   .row { display:grid; grid-template-columns:48px 1fr 48px; align-items:center; gap:6px; padding:6px; border-radius:14px; }
   .row + .row { border-top:1px solid #1d1d21; }
   .row:hover { background:#18181b; }
@@ -125,7 +130,14 @@
     </section>
   </div>
 
-  <section class="card pickers" id="pickers"></section>
+  <section class="card pickers">
+    <div class="preset">
+      <label for="preset">Start with one of 20 complete cows</label>
+      <select id="preset"><option value="">Custom cow</option></select>
+    </div>
+    <p class="legacy-note" id="legacy-note">Your old cow code is preserved and still works. Use any arrow, preset or Random to start a new 297-piece cow.</p>
+    <div id="pickers"></div>
+  </section>
 
   <section class="card support">
     <h2>Sub to my <em>YouTube</em>!!!</h2>
@@ -152,73 +164,98 @@
 <footer>Chat on more than one site? Send the same code on each one. Want a new look? Change it here and send the new code.</footer>
 
 <script src="avatar.js"></script>
+<script src="assets/chowaobbies-v1/manifest-browser.js"></script>
+<script src="assets/chowaobbies-v1/runtime.js"></script>
 <script>
 (() => {
   const A = window.ChowaAvatar;
-  const ORDER = ['body', 'eyes', 'nose', 'mouth', 'blush', 'hair', 'hat', 'horns', 'glasses', 'neck', 'tail', 'prop'];
-  const SLOT = Object.fromEntries(A.SLOTS.map(s => [s.id, s]));
+  const R = window.ChowaobbiesRuntime(window.CHOWAOBBIES_MANIFEST, new URL('assets/chowaobbies-v1/', location.href));
+  const ORDER = ['base', 'markings', 'horns', 'eyes', 'muzzle', 'mouth', 'cheeks', 'hair', 'hat', 'glasses', 'clothes', 'neck', 'tail', 'back', 'prop', 'effect'];
+  const LABEL = { base:'Body / colour', markings:'Cow spots', horns:'Horns', eyes:'Eyes', muzzle:'Snout', mouth:'Mouth', cheeks:'Cheeks', hair:'Hair', hat:'Headwear', glasses:'Glasses', clothes:'Clothing', neck:'Neckwear', tail:'Tail', back:'Wings / back', prop:'Held item', effect:'Effect' };
   const $ = id => document.getElementById(id);
 
   let undoStack = [];
-  const fromHash = A.decode(location.hash.slice(1));
-  let saved = null; try { saved = A.decode(localStorage.getItem('chowa-avatar')); } catch {}
-  let look = fromHash || saved || A.random();
+  const hashCode = location.hash.slice(1).toLowerCase();
+  const layeredHash = R.decodeCode(hashCode);
+  const legacyHash = !layeredHash && A.decode(hashCode);
+  let savedCode = '', legacySavedCode = '';
+  try { savedCode = localStorage.getItem('chowa-avatar-v2') || ''; legacySavedCode = localStorage.getItem('chowa-avatar') || ''; } catch {}
+  const savedLayered = R.decodeCode(savedCode), legacySaved = A.decode(legacySavedCode);
+  let selection = layeredHash || savedLayered || R.config(R.fromPreset('classic_chowaobby'));
+  let legacy = legacyHash ? { code: hashCode, look: legacyHash }
+    : (!hashCode && !savedLayered && legacySaved ? { code: legacySavedCode, look: legacySaved } : null);
 
-  // ---------- picker rows ----------
+  // ---------- presets and picker rows ----------
+  for (const p of R.presets.values()) $('preset').append(new Option(p.name, p.id));
   const rows = {};
   for (const id of ORDER) {
-    const s = SLOT[id];
+    const choices = [...(id === 'base' ? [] : [null]), ...R.options[id]];
     const row = document.createElement('div'); row.className = 'row';
-    row.innerHTML = `<button class="arrow" aria-label="Previous ${s.label}">‹</button>
-      <div class="mid"><b>${s.label}</b><span></span><div class="dots"></div></div>
-      <button class="arrow" aria-label="Next ${s.label}">›</button>`;
+    row.innerHTML = `<button class="arrow" aria-label="Previous ${LABEL[id]}">‹</button>
+      <div class="mid"><b>${LABEL[id]}</b><span></span><div class="dots"></div></div>
+      <button class="arrow" aria-label="Next ${LABEL[id]}">›</button>`;
     const [prev, next] = row.querySelectorAll('.arrow');
     prev.onclick = () => step(id, -1);
     next.onclick = () => step(id, +1);
     $('pickers').appendChild(row);
-    rows[id] = row;
+    rows[id] = { row, choices };
   }
   function step(id, d) {
-    const n = SLOT[id].n;
-    set(Object.assign({}, look, { [id]: ((look[id] | 0) + d + n) % n }));
-  }
-  function label(id) {
-    const s = SLOT[id], k = look[id] | 0;
-    if (s.none && k === 0) return 'none';
-    const i = s.none ? k : k + 1, total = s.none ? s.n - 1 : s.n;
-    return `${i} / ${total}`;
+    ensureLayered();
+    const { choices } = rows[id], current = selection.selection[id] || null;
+    let i = choices.findIndex(x => (x && x.id) === current || (!x && current === null));
+    i = (i + d + choices.length) % choices.length;
+    const next = Object.assign({}, selection.selection);
+    if (choices[i]) next[id] = choices[i].id; else delete next[id];
+    set(R.config(next));
   }
   function drawRows() {
     for (const id of ORDER) {
-      const r = rows[id], s = SLOT[id], k = look[id] | 0;
-      r.querySelector('.mid span').textContent = label(id);
+      const { row, choices } = rows[id], current = legacy ? null : (selection.selection[id] || null);
+      let k = choices.findIndex(x => (x && x.id) === current || (!x && current === null));
+      if (k < 0) k = 0;
+      const name = legacy ? 'legacy cow' : (choices[k] ? choices[k].name : 'None');
+      row.querySelector('.mid span').textContent = `${name} · ${k + 1} / ${choices.length}`;
       // a short position bar (max 9 dots so long lists stay tidy)
-      const max = 9, total = s.n, pos = total <= max ? k : Math.round(k / (total - 1) * (max - 1));
-      r.querySelector('.dots').innerHTML = Array.from({ length: Math.min(max, total) }, (_, i) => `<i class="${i === pos ? 'on' : ''}"></i>`).join('');
+      const max = 9, total = choices.length, pos = total <= max ? k : Math.round(k / Math.max(1, total - 1) * (max - 1));
+      row.querySelector('.dots').innerHTML = Array.from({ length: Math.min(max, total) }, (_, i) => `<i class="${i === pos ? 'on' : ''}"></i>`).join('');
     }
   }
 
   // ---------- state ----------
   function set(next, record = true) {
-    if (record) { undoStack.push(look); if (undoStack.length > 50) undoStack.shift(); }
-    look = next;
+    if (record) { undoStack.push({ selection, legacy }); if (undoStack.length > 50) undoStack.shift(); }
+    selection = R.config(next);
+    legacy = null;
+    $('preset').value = '';
     render(true);
   }
+  function ensureLayered() {
+    if (!legacy) return;
+    selection = R.config(R.fromPreset('classic_chowaobby'));
+    legacy = null;
+  }
   function render(pop) {
-    const code = A.encode(look);
+    const code = legacy ? legacy.code : R.encodeCode(selection);
     const me = $('me');
-    me.innerHTML = A.svg(look);
+    if (legacy) me.innerHTML = A.svg(legacy.look);
+    else R.render(me, selection);
     if (pop) { me.classList.remove('pop'); void me.offsetWidth; me.classList.add('pop'); }
     $('cmd').textContent = '!avatar ' + code;
     $('undo').disabled = !undoStack.length;
     $('copy').textContent = 'Copy'; $('copy').classList.remove('done');
-    try { localStorage.setItem('chowa-avatar', code); } catch {}
+    $('legacy-note').classList.toggle('show', !!legacy);
+    if (!legacy) { try { localStorage.setItem('chowa-avatar-v2', code); } catch {} }
     window.history.replaceState(null, '', '#' + code);
     drawRows();
   }
 
-  $('rand').onclick = () => set(A.random());
-  $('undo').onclick = () => { if (undoStack.length) set(undoStack.pop(), false); };
+  $('preset').onchange = () => { const id = $('preset').value; if (id) { set(R.config(R.fromPreset(id))); $('preset').value = id; } };
+  $('rand').onclick = () => set(R.config(R.chooseRandom()));
+  $('undo').onclick = () => {
+    if (!undoStack.length) return;
+    const old = undoStack.pop(); selection = old.selection; legacy = old.legacy; render(true);
+  };
   $('copy').onclick = async () => {
     const text = $('cmd').textContent;
     try { await navigator.clipboard.writeText(text); }
@@ -226,8 +263,8 @@
     $('copy').textContent = 'Copied! Now paste it in chat'; $('copy').classList.add('done');
   };
 
-  // preload parts so arrows swap instantly
-  A.files().forEach(f => { const i = new Image(); i.src = f; });
+  // preload the full production pack so arrows swap instantly
+  for (const asset of R.assets.values()) { const i = new Image(); i.src = R.url(asset); }
 
   // typewriter demo
   const LINES = ['hiii chat', 'moo', 'this is me btw', 'W stream', 'chowa say hi to me', 'ok i look sick'];
