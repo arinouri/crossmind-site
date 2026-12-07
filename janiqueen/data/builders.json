@@ -625,11 +625,6 @@
   "source": "website",
   "website": "https://caivan.com"
  },
- "cajo-adi": {
-  "checked": "2026-11-20",
-  "name": "Cajo, Adi",
-  "sites": 1
- },
  "campanale": {
   "checked": "2026-11-20",
   "emails": [
@@ -866,13 +861,6 @@
   "sites": 0,
   "source": "website",
   "website": "https://www.concorde.edu"
- },
- "conite": {
-  "checked": "2026-11-20",
-  "homes": 0,
-  "last": "2018-05",
-  "name": "Conite",
-  "sites": 1
  },
  "corporate-contracting-svs": {
   "checked": "2026-11-20",
@@ -2484,7 +2472,7 @@
   "homes": 0,
   "last": "2022-09",
   "name": "Parkin Architects Limited",
-  "sites": 5
+  "sites": 4
  },
  "parkview": {
   "checked": "2026-11-20",
@@ -2549,7 +2537,7 @@
   "homes": 3,
   "last": "2023-08",
   "name": "Pcl/Ed, A Joint Venture",
-  "sites": 8
+  "sites": 7
  },
  "petroff-architects": {
   "checked": "2026-11-20",
@@ -2810,7 +2798,7 @@
   "homes": 0,
   "last": "2023-02",
   "name": "Rojo Construction Management Inc.",
-  "sites": 8
+  "sites": 7
  },
  "ron-eastern": {
   "checked": "2026-11-20",
@@ -3048,7 +3036,7 @@
    "613-229-2942",
    "613-238-2040"
   ],
-  "sites": 6,
+  "sites": 5,
   "source": "website",
   "website": "https://tartanhomes.com"
  },
