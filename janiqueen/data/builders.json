@@ -575,7 +575,7 @@
    "613-226-5550",
    "613-226-3458"
   ],
-  "sites": 7,
+  "sites": 5,
   "source": "website",
   "website": "https://cgci.ca"
  },
@@ -1312,7 +1312,7 @@
   "phones": [
    "613-748-3700"
   ],
-  "sites": 7,
+  "sites": 6,
   "source": "website",
   "website": "https://glenview.ca"
  },
@@ -2712,7 +2712,7 @@
   "phones": [
    "613-739-7111"
   ],
-  "sites": 102,
+  "sites": 101,
   "source": "manual",
   "website": "https://www.richcraft.com"
  },
@@ -3148,7 +3148,7 @@
   "homes": 1,
   "last": "2020-08",
   "name": "Tsh Custom Homes C/O Tim Streek",
-  "sites": 3
+  "sites": 2
  },
  "ttf-engineering": {
   "checked": "2026-11-20",
@@ -3255,7 +3255,7 @@
    "613-695-3011",
    "613-599-6157"
   ],
-  "sites": 56,
+  "sites": 55,
   "source": "website",
   "website": "https://urbandale.com"
  },
