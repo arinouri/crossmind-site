@@ -816,13 +816,6 @@
   "source": "website",
   "website": "https://www.claridgehomes.com"
  },
- "coldbox-builders": {
-  "checked": "2026-11-20",
-  "homes": 0,
-  "last": "2021-09",
-  "name": "Coldbox Builders",
-  "sites": 1
- },
  "colliers-project-leaders": {
   "checked": "2026-11-20",
   "emails": [
@@ -1139,7 +1132,7 @@
   "homes": 1920,
   "last": "2023-10",
   "name": "Eq Homes",
-  "sites": 9,
+  "sites": 8,
   "source": "website",
   "website": "https://eqhomes.ca"
  },
@@ -2827,21 +2820,6 @@
   "name": "S.J. Lawrence Architect Inc.",
   "sites": 2,
   "website": null
- },
- "service-master": {
-  "checked": "2026-11-20",
-  "emails": [
-   "info@homeservicegroup.ca"
-  ],
-  "homes": 1,
-  "last": "2023-07",
-  "name": "Service Master Of Ottawa",
-  "phones": [
-   "613-233-1115"
-  ],
-  "sites": 1,
-  "source": "website",
-  "website": "https://www.homeservicegroup.ca"
  },
  "seymour-pacific": {
   "checked": "2026-11-20",

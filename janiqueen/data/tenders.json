@@ -71,6 +71,20 @@
    "where": "Canada · British Columbia"
   },
   {
+   "buyer": "Canadian Food Inspection Agency (CFIA)",
+   "closing": "2027-01-08T14:00",
+   "contact": "Catherine Clairoux",
+   "email": "catherine.clairoux@inspection.gc.ca",
+   "local": false,
+   "phone": "",
+   "published": "2026-12-08",
+   "ref": "cb-305-77645305",
+   "source": "Federal (CanadaBuys)",
+   "title": "Laundry Services – Rental and Cleaning (QC)",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=cb-305-77645305",
+   "where": "Quebec (except NCR)"
+  },
+  {
    "buyer": "Parks Canada",
    "closing": "2100-03-31T16:00",
    "contact": "Taylor, Ryan",
@@ -85,5 +99,5 @@
    "where": "British Columbia · Alberta"
   }
  ],
- "updated": "2026-12-08T21:22Z"
+ "updated": "2026-12-10T00:05Z"
 }
