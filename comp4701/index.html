@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALPR Cameras — Ottawa–Gatineau | COMP 4701</title>
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  html,body{margin:0;height:100%;background:#0b0e13;font-family:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;color:#e8ecf2}
+  #map{position:absolute;inset:0}
+  .panel{position:absolute;top:20px;left:20px;max-width:330px;background:rgba(11,14,19,.86);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 18px;backdrop-filter:blur(6px);pointer-events:none}
+  .panel h1{margin:0 0 4px;font-size:18px;letter-spacing:.02em}
+  .panel .sub{margin:0 0 12px;font-size:12px;color:#8b95a5;text-transform:uppercase;letter-spacing:.08em}
+  .stat{display:flex;gap:18px;margin-bottom:12px}
+  .stat div{font-size:12px;color:#aab3c2}
+  .stat b{display:block;font-size:28px;line-height:1.1;color:#fff}
+  .stat .red b{color:#ff3b4e}
+  .panel p{margin:0 0 8px;font-size:12.5px;line-height:1.45;color:#c3cad6}
+  .key{display:flex;align-items:center;gap:8px;font-size:12px;color:#aab3c2;margin-top:4px}
+  .dot{width:10px;height:10px;border-radius:50%;background:#ff3b4e;box-shadow:0 0 8px #ff3b4e}
+  .dot.blue{background:#ffb020;box-shadow:0 0 8px #ffb020}
+  .src{position:absolute;bottom:8px;left:20px;font-size:10.5px;color:#6b7585;pointer-events:none}
+  .maplibregl-popup-content{background:#141922;color:#e8ecf2;border-radius:8px;font-size:12px;padding:10px 12px;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+  .maplibregl-popup-tip{border-top-color:#141922!important;border-bottom-color:#141922!important}
+  .maplibregl-ctrl-attrib{background:rgba(11,14,19,.7)!important}
+  .maplibregl-ctrl-attrib a{color:#6b7585!important}
+  @media (max-width:600px){.panel{left:10px;right:10px;top:10px;max-width:none}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div class="panel">
+  <p class="sub">COMP 4701 · Automated Licence Plate Recognition</p>
+  <h1>ALPR cameras in the Ottawa–Gatineau region</h1>
+  <div class="stat">
+    <div class="red"><b>7</b>fixed cameras (all in Gatineau)</div>
+    <div><b>0</b>fixed cameras mapped in Ottawa</div>
+  </div>
+  <p>Ottawa Police run ALPR on <b>65 patrol cars</b> (Axon Fleet 3 in-car cameras) instead of on poles, so their readers move around the city and have no fixed location to map.</p>
+  <div class="key"><span class="dot"></span>Loto-Québec · Casino du Lac-Leamy (6)</div>
+  <div class="key"><span class="dot blue"></span>Gatineau Police (SPVG) · traffic signal (1)</div>
+</div>
+
+<div class="src">Camera data: OpenStreetMap contributors (surveillance:type=ALPR), retrieved Dec 11, 2026 · OPS fleet figure: ottawapolice.ca</div>
+
+<script>
+const CAMS = [
+  {lat:45.4487593,lon:-75.727873, op:"Loto-Québec",mount:"sign",type:"fixed",dir:[193],zone:"entrance"},
+  {lat:45.4487933,lon:-75.727876, op:"Loto-Québec",mount:"sign",type:"fixed",dir:[100],zone:"entrance"},
+  {lat:45.4488287,lon:-75.7278782,op:"Loto-Québec",mount:"sign",type:"fixed",dir:[94],zone:"entrance"},
+  {lat:45.4466677,lon:-75.7255997,op:"Loto-Québec",mount:"ceiling",type:"dual dome / panorama",dir:[0,71,141,217,290],zone:"entrance"},
+  {lat:45.4486363,lon:-75.7270186,op:"Loto-Québec",mount:"street lamp",type:"fixed",dir:[291],zone:"entrance"},
+  {lat:45.4485808,lon:-75.7256765,op:"Loto-Québec",mount:"wall",type:"fixed",dir:[96],zone:"traffic"},
+  {lat:45.4579136,lon:-75.6999802,op:"Service de police de la Ville de Gatineau",mount:"traffic signals",type:"dual dome / panorama",dir:[0,73,145,218,290],zone:"traffic"}
+];
+const POLICE = "Service de police de la Ville de Gatineau";
+
+// field-of-view wedge for each camera direction
+function wedge(c, bearing, len=70, spread=22){
+  const pts=[[c.lon,c.lat]], mLat=111320, mLon=111320*Math.cos(c.lat*Math.PI/180);
+  for(let a=bearing-spread;a<=bearing+spread;a+=4){
+    const r=a*Math.PI/180; pts.push([c.lon+Math.sin(r)*len/mLon, c.lat+Math.cos(r)*len/mLat]);
+  }
+  pts.push([c.lon,c.lat]); return pts;
+}
+const points={type:"FeatureCollection",features:CAMS.map(c=>({type:"Feature",
+  properties:{op:c.op,mount:c.mount,type:c.type,zone:c.zone,police:c.op===POLICE?1:0},
+  geometry:{type:"Point",coordinates:[c.lon,c.lat]}}))};
+const cones={type:"FeatureCollection",features:CAMS.flatMap(c=>c.dir.map(d=>({type:"Feature",
+  properties:{police:c.op===POLICE?1:0},geometry:{type:"Polygon",coordinates:[wedge(c,d)]}})))};
+
+const map=new maplibregl.Map({
+  container:"map",
+  style:"https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
+  center:[-75.705,45.428], zoom:12.2, attributionControl:{compact:true}
+});
+const COLOR=["case",["==",["get","police"],1],"#ffb020","#ff3b4e"];
+
+map.on("load",()=>{
+  map.addSource("cones",{type:"geojson",data:cones});
+  map.addSource("cams",{type:"geojson",data:points});
+  map.addLayer({id:"cones",type:"fill",source:"cones",minzoom:14,
+    paint:{"fill-color":COLOR,"fill-opacity":0.22}});
+  map.addLayer({id:"glow",type:"circle",source:"cams",
+    paint:{"circle-color":COLOR,"circle-radius":["interpolate",["linear"],["zoom"],10,12,16,22],"circle-blur":1,"circle-opacity":0.55}});
+  map.addLayer({id:"cams",type:"circle",source:"cams",
+    paint:{"circle-color":COLOR,"circle-radius":["interpolate",["linear"],["zoom"],10,4,16,7],"circle-stroke-color":"#fff","circle-stroke-width":1.2}});
+
+  // gentle pulse so the points read on a projector
+  let t=0;(function pulse(){t+=0.03;map.setPaintProperty("glow","circle-opacity",0.35+0.3*Math.abs(Math.sin(t)));requestAnimationFrame(pulse);})();
+
+  const pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:10});
+  map.on("mouseenter","cams",e=>{
+    map.getCanvas().style.cursor="pointer";
+    const p=e.features[0].properties;
+    pop.setLngLat(e.features[0].geometry.coordinates)
+      .setHTML(`<b>${p.op}</b><br>Mount: ${p.mount}<br>Camera: ${p.type}<br>Watching: ${p.zone}`).addTo(map);
+  });
+  map.on("mouseleave","cams",()=>{map.getCanvas().style.cursor="";pop.remove();});
+});
+</script>
+</body>
+</html>
