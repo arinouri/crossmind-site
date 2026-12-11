@@ -78,7 +78,16 @@ const map=new maplibregl.Map({
 });
 const COLOR=["case",["==",["get","police"],1],"#ffb020","#ff3b4e"];
 
+function frame(){
+  const narrow=innerWidth<600;
+  map.fitBounds([[-75.735,45.415],[-75.69,45.462]],{
+    padding:narrow?{top:260,bottom:30,left:20,right:20}:{top:40,bottom:40,left:380,right:40},
+    maxZoom:14,duration:0});
+}
+addEventListener("resize",frame);
+
 map.on("load",()=>{
+  frame();
   map.addSource("cones",{type:"geojson",data:cones});
   map.addSource("cams",{type:"geojson",data:points});
   map.addLayer({id:"cones",type:"fill",source:"cones",minzoom:14,
