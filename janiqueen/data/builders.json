@@ -77,7 +77,7 @@
   "homes": 0,
   "last": "2021-06",
   "name": "2592935 Ontario Inc.",
-  "sites": 20
+  "sites": 21
  },
  "2793241-ontario": {
   "checked": "2026-11-20",
@@ -362,7 +362,7 @@
   "phones": [
    "613-226-8830"
   ],
-  "sites": 2,
+  "sites": 3,
   "source": "website",
   "website": "https://bbsconstruction.ca"
  },
@@ -372,6 +372,13 @@
   "last": "2023-03",
   "name": "Becc Construction Ltd.",
   "sites": 0
+ },
+ "beechwood-commercial": {
+  "checked": "2026-12-12",
+  "homes": 0,
+  "last": "2021-05",
+  "name": "Beechwood Commercial Inc.",
+  "sites": 1
  },
  "belfor-property-restoration": {
   "checked": "2026-11-20",
@@ -393,7 +400,7 @@
   "homes": 0,
   "last": "2020-12",
   "name": "Blt Construction Services Inc.",
-  "sites": 1
+  "sites": 2
  },
  "blueprint": {
   "checked": "2026-11-20",
@@ -592,7 +599,7 @@
   "phones": [
    "613-518-1864"
   ],
-  "sites": 41,
+  "sites": 42,
   "source": "manual",
   "website": "https://caivan.com"
  },
@@ -696,7 +703,7 @@
    "613-820-1959",
    "613-777-2835"
   ],
-  "sites": 47,
+  "sites": 46,
   "source": "manual",
   "website": "https://www.cardelhomes.com/ottawa"
  },
@@ -798,7 +805,7 @@
   "phones": [
    "613-233-6030"
   ],
-  "sites": 95,
+  "sites": 96,
   "source": "manual",
   "website": "https://www.claridgehomes.com"
  },
@@ -901,7 +908,7 @@
   "homes": 0,
   "last": "2019-08",
   "name": "David J. Cupido Construction Ltd.",
-  "sites": 1
+  "sites": 2
  },
  "dcr-phoenix": {
   "checked": "2026-11-20",
@@ -1749,7 +1756,7 @@
   "homes": 0,
   "last": "2022-03",
   "name": "Krp Properties",
-  "sites": 10,
+  "sites": 11,
   "source": "website",
   "website": "https://www.krp.ca"
  },
@@ -1846,7 +1853,7 @@
   "homes": 0,
   "last": "2021-08",
   "name": "Les Constructions Lovail Inc.",
-  "sites": 3
+  "sites": 4
  },
  "lloyd-phillips-and-associates": {
   "checked": "2026-11-20",
@@ -1914,7 +1921,7 @@
   "homes": 0,
   "last": "2023-12",
   "name": "M&M Interior Contracting",
-  "sites": 4
+  "sites": 5
  },
  "mackie": {
   "checked": "2026-11-20",
@@ -2024,7 +2031,7 @@
   "homes": 29735,
   "last": "2023-11",
   "name": "Mattamy Limited",
-  "sites": 70,
+  "sites": 71,
   "source": "website",
   "website": "https://mattamyhomes.com"
  },
@@ -2136,7 +2143,7 @@
    "613-296-7000",
    "613-836-8079"
   ],
-  "sites": 7,
+  "sites": 8,
   "source": "website",
   "website": "https://www.metrichomes.com"
  },
@@ -2486,7 +2493,7 @@
   "homes": 581,
   "last": "2023-12",
   "name": "Pathways South Regional Inc.",
-  "sites": 14
+  "sites": 15
  },
  "patten-2000": {
   "checked": "2026-11-20",
@@ -2500,7 +2507,7 @@
    "613-227-8452",
    "613-831-5674"
   ],
-  "sites": 4,
+  "sites": 3,
   "source": "website",
   "website": "https://pattenhomes.com"
  },
@@ -2523,7 +2530,7 @@
   "homes": 0,
   "last": "2023-12",
   "name": "Pcl Constructors Canada Inc.",
-  "sites": 28
+  "sites": 29
  },
  "pcl-ed-a-joint-venture": {
   "checked": "2026-11-20",
@@ -2611,13 +2618,6 @@
   "sites": 0,
   "website": null
  },
- "priority-fire-equipment": {
-  "checked": "2026-11-20",
-  "homes": 0,
-  "last": "2018-09",
-  "name": "Priority Fire Equipment Inc.",
-  "sites": 1
- },
  "prisma": {
   "checked": "2026-11-20",
   "homes": 0,
@@ -2672,7 +2672,7 @@
   "homes": 0,
   "last": "2023-10",
   "name": "Reliance Construction",
-  "sites": 27
+  "sites": 30
  },
  "retrofit-solutions": {
   "checked": "2026-11-20",
@@ -2705,7 +2705,7 @@
   "phones": [
    "613-739-7111"
   ],
-  "sites": 101,
+  "sites": 102,
   "source": "manual",
   "website": "https://www.richcraft.com"
  },
@@ -3233,7 +3233,7 @@
    "613-695-3011",
    "613-599-6157"
   ],
-  "sites": 55,
+  "sites": 56,
   "source": "website",
   "website": "https://urbandale.com"
  },

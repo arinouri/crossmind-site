@@ -136,6 +136,10 @@
   45.401344,
   -75.677199
  ],
+ "10 rideau st|ottawa": [
+  45.425311,
+  -75.692939
+ ],
  "10 robert kemp st|ottawa": [
   45.336194,
   -75.605464
@@ -236,6 +240,10 @@
   45.399348,
   -75.68541
  ],
+ "100 murray st|ottawa": [
+  45.429633,
+  -75.693107
+ ],
  "100 queen st|ottawa": [
   45.42168,
   -75.697515
@@ -308,6 +316,7 @@
   -75.685998
  ],
  "1001 creekway priv|ottawa": null,
+ "1001 vista barrett priv|ottawa": null,
  "1003 beaverbrook rd|ottawa": [
   45.328615,
   -75.899784
@@ -349,6 +358,10 @@
   -75.938019
  ],
  "101 antelope priv|ottawa": null,
+ "101 b maria st|ottawa": [
+  45.391588,
+  -76.190077
+ ],
  "101 bearbrook rd|ottawa": [
   45.433235,
   -75.564244
@@ -357,6 +370,10 @@
   45.438005,
   -75.716011
  ],
+ "101 caliente st|ottawa": [
+  45.189992,
+  -75.85264
+ ],
  "101 centrepointe dr|ottawa": [
   45.344591,
   -75.762373
@@ -364,6 +381,10 @@
  "101 champagne ave south|ottawa": [
   45.39904,
   -75.711012
+ ],
+ "101 colonel by dr|ottawa": [
+  45.423492,
+  -75.689272
  ],
  "101 data centre rd|ottawa": [
   45.378759,
@@ -376,6 +397,10 @@
  "101 glenroy gilbert dr #1|ottawa": [
   45.269357,
   -75.735899
+ ],
+ "101 little moose lane|ottawa": [
+  45.445411,
+  -75.459925
  ],
  "101 lyon st north|ottawa": [
   45.418629,
@@ -1011,6 +1036,10 @@
   45.4199,
   -75.700053
  ],
+ "109 murray st|ottawa": [
+  45.430073,
+  -75.693017
+ ],
  "109 quillside row|ottawa": [
   45.276491,
   -75.894192
@@ -1095,6 +1124,10 @@
   45.529652,
   -75.629004
  ],
+ "11 palsen st|ottawa": [
+  45.344667,
+  -75.744295
+ ],
  "11 pumice pl|ottawa": [
   45.241954,
   -75.747522
@@ -1134,6 +1167,10 @@
  "110 forward ave|ottawa": [
   45.408957,
   -75.733206
+ ],
+ "110 glentoran way|ottawa": [
+  45.263441,
+  -75.89201
  ],
  "110 laurier ave west|ottawa": [
   45.421187,
@@ -1182,6 +1219,10 @@
  "1100 algoma rd|ottawa": [
   45.417316,
   -75.62438
+ ],
+ "1100 brian good ave|ottawa": [
+  45.254413,
+  -75.687719
  ],
  "1100 chemin de montreal ouest|gatineau": [
   45.522259,
@@ -1839,6 +1880,10 @@
   -75.63738
  ],
  "1180 boulevard greber app.bloc 5|gatineau": null,
+ "1180 place-d'orléans dr|ottawa": [
+  45.47608,
+  -75.519729
+ ],
  "1183 cecil ave|ottawa": [
   45.379902,
   -75.669584
@@ -2201,6 +2246,10 @@
   45.407894,
   -75.615403
  ],
+ "1234 merivale rd|ottawa": [
+  45.310077,
+  -75.710038
+ ],
  "1235 longfields dr|ottawa": [
   45.268115,
   -75.735018
@@ -2313,6 +2362,10 @@
  "125 juliana rd|ottawa": [
   45.447735,
   -75.670588
+ ],
+ "125 little moose lane|ottawa": [
+  45.445113,
+  -75.460867
  ],
  "125 oshedinaa st|ottawa": [
   45.454161,
@@ -2471,6 +2524,10 @@
  "1270 main st|ottawa": [
   45.408884,
   -75.677836
+ ],
+ "1270 trim rd|ottawa": [
+  45.490972,
+  -75.479962
  ],
  "1276 howie rd|ottawa": [
   45.281112,
@@ -2727,6 +2784,10 @@
   45.322593,
   -75.612189
  ],
+ "131 marlborough ave|ottawa": [
+  45.424711,
+  -75.671966
+ ],
  "131 queen st|ottawa": [
   45.421774,
   -75.698866
@@ -2738,6 +2799,10 @@
  "131 shelleright st|ottawa": [
   45.27874,
   -75.873972
+ ],
+ "1310 chapman mills dr|ottawa": [
+  45.261966,
+  -75.758815
  ],
  "1310 pebble rd|ottawa": [
   45.361098,
@@ -2848,6 +2913,10 @@
   45.257105,
   -75.901797
  ],
+ "134 ossington ave|ottawa": [
+  45.38919,
+  -75.687549
+ ],
  "134 rue alfred-belisle|gatineau": [
   45.544086,
   -75.435662
@@ -2952,6 +3021,10 @@
  "1355 whitlow grass way|ottawa": [
   45.362357,
   -75.949715
+ ],
+ "1356 b randall ave|ottawa": [
+  45.382923,
+  -75.665252
  ],
  "1357 baseline rd|ottawa": [
   45.333782,
@@ -3552,6 +3625,10 @@
   -75.695628
  ],
  "1460 1540 boulevard greber|gatineau": null,
+ "1460 cyrville rd|ottawa": [
+  45.419914,
+  -75.61874
+ ],
  "1465 merivale rd|ottawa": [
   45.360436,
   -75.732947
@@ -3576,6 +3653,10 @@
  "1472 youville dr|ottawa": [
   45.466347,
   -75.546971
+ ],
+ "1475 forest valley dr|ottawa": [
+  45.456028,
+  -75.541702
  ],
  "1478 clémentine blvd|ottawa": [
   45.383519,
@@ -3676,6 +3757,10 @@
  "1490 murphy side rd|ottawa": [
   45.37889,
   -76.012025
+ ],
+ "1495 innes rd|ottawa": [
+  45.416725,
+  -75.606711
  ],
  "1496 commodore lane|ottawa": [
   45.155241,
@@ -4016,6 +4101,10 @@
   45.322195,
   -75.61315
  ],
+ "155 marquette ave|ottawa": [
+  45.441209,
+  -75.664348
+ ],
  "155 queen st|ottawa": [
   45.421364,
   -75.69923
@@ -4031,6 +4120,10 @@
  "155 rue maclaren est|gatineau": [
   45.588535,
   -75.41197
+ ],
+ "155 terence matthews cres #2|ottawa": [
+  45.286682,
+  -75.872325
  ],
  "155 unison st|ottawa": [
   45.260605,
@@ -4055,6 +4148,10 @@
  "156 orr farm way|ottawa": [
   45.357926,
   -75.931839
+ ],
+ "156 rideau st|ottawa": [
+  45.424881,
+  -75.694815
  ],
  "156 rue main|gatineau": [
   45.482516,
@@ -4110,9 +4207,17 @@
   45.260533,
   -75.685577
  ],
+ "1575 carling ave|ottawa": [
+  45.38133,
+  -75.746019
+ ],
  "1577 b claymor ave|ottawa": [
   45.366543,
   -75.708182
+ ],
+ "1578 ramar lane|ottawa": [
+  45.281891,
+  -75.501751
  ],
  "158 clemow ave|ottawa": [
   45.403925,
@@ -4153,6 +4258,10 @@
  "1585 tenth line rd|ottawa": [
   45.470787,
   -75.492491
+ ],
+ "159 b huron ave north|ottawa": [
+  45.40064,
+  -75.733663
  ],
  "159 chesterton dr|ottawa": [
   45.350583,
@@ -4285,6 +4394,10 @@
  "1602 telesat crt|ottawa": [
   45.426978,
   -75.604568
+ ],
+ "1604 apeldoorn ave|ottawa": [
+  45.36125,
+  -75.705236
  ],
  "1607 carling ave|ottawa": [
   45.380685,
@@ -4560,6 +4673,10 @@
   45.139417,
   -75.644808
  ],
+ "1671 b kindersley ave|ottawa": [
+  45.460452,
+  -75.516873
+ ],
  "1673 carling ave|ottawa": [
   45.379824,
   -75.74921
@@ -4571,6 +4688,10 @@
  "1675 tenth line rd|ottawa": [
   45.470074,
   -75.491171
+ ],
+ "1679 a grasmere cres|ottawa": [
+  45.375932,
+  -75.662107
  ],
  "168 chemin foley|gatineau": [
   45.385841,
@@ -4913,6 +5034,10 @@
   45.278064,
   -75.876054
  ],
+ "1740 montréal rd|ottawa": [
+  45.445595,
+  -75.609711
+ ],
  "1740 queensdale ave|ottawa": [
   45.348072,
   -75.622747
@@ -5237,6 +5362,10 @@
  "18 viewmount dr|ottawa": [
   45.343277,
   -75.746556
+ ],
+ "18 west healey ave|ottawa": [
+  45.235718,
+  -75.910566
  ],
  "180 186 rue jean-proulx|gatineau": [
   45.46045,
@@ -5671,6 +5800,10 @@
   45.465649,
   -75.485006
  ],
+ "1919 riverside dr|ottawa": [
+  45.397048,
+  -75.668403
+ ],
  "192 rappel cir|ottawa": [
   45.439937,
   -75.495992
@@ -5717,6 +5850,10 @@
  "1934 montréal rd|ottawa": [
   45.445639,
   -75.595575
+ ],
+ "1935 robertson rd|ottawa": [
+  45.32083,
+  -75.836488
  ],
  "1936 belcourt blvd|ottawa": [
   45.45996,
@@ -5854,6 +5991,10 @@
   45.263574,
   -75.822654
  ],
+ "2 bill leathem dr|ottawa": [
+  45.295139,
+  -75.715142
+ ],
  "2 caroline ave|ottawa": [
   45.40261,
   -75.736501
@@ -5912,9 +6053,17 @@
   45.419442,
   -75.684678
  ],
+ "20 fairmont ave|ottawa": [
+  45.403823,
+  -75.723655
+ ],
  "20 graham ave|ottawa": [
   45.411444,
   -75.681051
+ ],
+ "20 gurdwara rd|ottawa": [
+  45.337536,
+  -75.704879
  ],
  "20 harrison st|ottawa": [
   45.33648,
@@ -5935,6 +6084,10 @@
  "20 rappel cir|ottawa": [
   45.439735,
   -75.496387
+ ],
+ "20 robin cres|ottawa": [
+  45.451404,
+  -75.613855
  ],
  "20 rue de levens|gatineau": [
   45.491866,
@@ -5999,6 +6152,10 @@
  "200 lees ave|ottawa": [
   45.415681,
   -75.668764
+ ],
+ "200 lett st|ottawa": [
+  45.416875,
+  -75.712593
  ],
  "200 levis ave|ottawa": [
   45.43445,
@@ -6205,6 +6362,10 @@
   45.442142,
   -75.666389
  ],
+ "204 templemore mews|ottawa": [
+  45.261435,
+  -75.893106
+ ],
  "2040 arrowsmith dr|ottawa": [
   45.438533,
   -75.595651
@@ -6236,6 +6397,10 @@
  "2049 checkerspot ave|ottawa": [
   45.177524,
   -75.835287
+ ],
+ "2049 meadowbrook rd|ottawa": [
+  45.427352,
+  -75.601838
  ],
  "205 catherine st|ottawa": [
   45.409978,
@@ -6273,6 +6438,10 @@
  "2055 checkerspot ave|ottawa": [
   45.177752,
   -75.834955
+ ],
+ "2055 prince charles rd|ottawa": [
+  45.376157,
+  -75.768075
  ],
  "2056 bank st|ottawa": [
   45.364353,
@@ -6520,6 +6689,10 @@
  "210 bourbon st|ottawa": [
   45.35451,
   -75.661845
+ ],
+ "210 crevasse rd|ottawa": [
+  45.438928,
+  -75.499293
  ],
  "210 durocher st|ottawa": [
   45.436368,
@@ -6894,6 +7067,10 @@
   45.410819,
   -75.675225
  ],
+ "22 pelham cres|ottawa": [
+  45.18628,
+  -75.846317
+ ],
  "22 promenade ave|ottawa": [
   45.327306,
   -75.706891
@@ -6996,6 +7173,10 @@
   45.354728,
   -75.654826
  ],
+ "2212 bank st|ottawa": [
+  45.355217,
+  -75.652449
+ ],
  "2216 urbandale dr|ottawa": [
   45.387709,
   -75.634683
@@ -7041,6 +7222,10 @@
   45.369013,
   -75.772191
  ],
+ "2225 mer-bleue rd|ottawa": [
+  45.446618,
+  -75.497559
+ ],
  "223 rue guillemette|gatineau": [
   45.488879,
   -75.647888
@@ -7048,6 +7233,10 @@
  "223 rue kent|gatineau": [
   45.436637,
   -75.714211
+ ],
+ "2232 b copperhead st|ottawa": [
+  45.440735,
+  -75.499072
  ],
  "2236 copperhead st|ottawa": [
   45.440207,
@@ -7256,6 +7445,10 @@
  "23 sutcliffe terr|ottawa": [
   45.291756,
   -75.739743
+ ],
+ "230 beechwood ave|ottawa": [
+  45.443769,
+  -75.670224
  ],
  "230 chemin antoine-boucher|gatineau": [
   45.423193,
@@ -7582,6 +7775,10 @@
   45.284373,
   -75.872135
  ],
+ "240 rockmelon st|ottawa": [
+  45.265242,
+  -75.678797
+ ],
  "240 rue magnus est|gatineau": [
   45.493752,
   -75.647678
@@ -7695,6 +7892,10 @@
  "244 fountain pl|ottawa": [
   45.433216,
   -75.672547
+ ],
+ "244 smyth rd|ottawa": [
+  45.398277,
+  -75.660318
  ],
  "2441 cléroux cres|ottawa": [
   45.436167,
@@ -7833,6 +8034,10 @@
   45.293039,
   -75.909066
  ],
+ "2480 goldhawk dr|ottawa": [
+  45.262109,
+  -75.894932
+ ],
  "2480 walkley rd|ottawa": [
   45.389697,
   -75.61059
@@ -7933,6 +8138,10 @@
   45.399378,
   -75.676963
  ],
+ "25 gurdwara rd|ottawa": [
+  45.338929,
+  -75.703614
+ ],
  "25 harris pl 25 c harris pl|ottawa": null,
  "25 rongail st|ottawa": [
   45.322364,
@@ -7998,6 +8207,10 @@
  "2500 palladium dr|ottawa": [
   45.292411,
   -75.930615
+ ],
+ "2500 portobello blvd|ottawa": [
+  45.44637,
+  -75.460568
  ],
  "2500 solandt rd|ottawa": [
   45.347518,
@@ -8414,6 +8627,10 @@
   45.269487,
   -75.963058
  ],
+ "2625 marchurst rd|ottawa": [
+  45.402452,
+  -76.044379
+ ],
  "2625 queensview dr|ottawa": [
   45.354385,
   -75.78536
@@ -8438,6 +8655,10 @@
   45.26501,
   -75.684203
  ],
+ "263 b deercroft ave|ottawa": [
+  45.275181,
+  -75.73912
+ ],
  "263 cornice st|ottawa": [
   45.439779,
   -75.499036
@@ -8445,6 +8666,10 @@
  "263 currell ave|ottawa": [
   45.383454,
   -75.744706
+ ],
+ "2637 b moncton rd|ottawa": [
+  45.353266,
+  -75.789373
  ],
  "264 elgin st|ottawa": [
   45.417704,
@@ -8840,6 +9065,10 @@
   -75.694087
  ],
  "2780 yorks corners rd|ottawa": null,
+ "2785 8th line rd|ottawa": [
+  45.23016,
+  -75.468957
+ ],
  "279 finsbury ave|ottawa": [
   45.265174,
   -75.891375
@@ -9114,6 +9343,10 @@
  "287 cornice st|ottawa": [
   45.439326,
   -75.500388
+ ],
+ "287 shakespeare st|ottawa": [
+  45.439712,
+  -75.660563
  ],
  "2871 munster rd|ottawa": [
   45.164791,
@@ -9592,6 +9825,10 @@
   45.432983,
   -75.803963
  ],
+ "305 kirchoffer ave|ottawa": [
+  45.394553,
+  -75.758892
+ ],
  "305 rideau st|ottawa": [
   45.429262,
   -75.685406
@@ -9667,6 +9904,10 @@
   45.480187,
   -75.509032
  ],
+ "31 b virgil rd|ottawa": [
+  45.324213,
+  -75.823489
+ ],
  "31 chinook cres|ottawa": [
   45.339075,
   -75.803929
@@ -9712,6 +9953,10 @@
   -75.733335
  ],
  "310 boulevard d'europe app.9|gatineau": null,
+ "310 crichton st|ottawa": [
+  45.439249,
+  -75.679399
+ ],
  "310 dandelion mews|ottawa": [
   45.364438,
   -75.950739
@@ -10315,6 +10560,10 @@
   45.493498,
   -75.608002
  ],
+ "33 b benlea dr|ottawa": [
+  45.332911,
+  -75.747003
+ ],
  "33 eugenia walk|ottawa": [
   45.321948,
   -75.611619
@@ -10346,6 +10595,10 @@
  "330 beatrice dr|ottawa": [
   45.280212,
   -75.729931
+ ],
+ "330 chapel st|ottawa": [
+  45.426138,
+  -75.6773
  ],
  "330 les emmerson dr|ottawa": [
   45.259058,
@@ -10387,6 +10640,10 @@
  "331 les emmerson dr|ottawa": [
   45.25884,
   -75.759515
+ ],
+ "331 rhyme st|ottawa": [
+  45.256078,
+  -75.904937
  ],
  "331 shoveler grove|ottawa": [
   45.261452,
@@ -10804,6 +11061,10 @@
   45.192367,
   -75.835198
  ],
+ "35 b roundhay dr|ottawa": [
+  45.327223,
+  -75.764812
+ ],
  "35 corkstown rd|ottawa": [
   45.347989,
   -75.823892
@@ -11172,6 +11433,14 @@
   45.336571,
   -75.910849
  ],
+ "365 winona ave|ottawa": [
+  45.393524,
+  -75.753295
+ ],
+ "366 brant st|ottawa": [
+  45.43181,
+  -75.650762
+ ],
  "366 mango st|ottawa": [
   45.265572,
   -75.683558
@@ -11211,6 +11480,10 @@
  "37 39 rue desrosiers|gatineau": [
   45.493498,
   -75.608002
+ ],
+ "37 b langholm cres|ottawa": [
+  45.281474,
+  -75.771359
  ],
  "37 ella st|ottawa": [
   45.398434,
@@ -11625,6 +11898,10 @@
   45.477514,
   -75.702563
  ],
+ "39 auriga dr|ottawa": [
+  45.330248,
+  -75.704812
+ ],
  "39 goulburn ave|ottawa": [
   45.426935,
   -75.674937
@@ -12024,9 +12301,17 @@
   45.260627,
   -75.76796
  ],
+ "4105 viewbank rd|ottawa": [
+  45.227285,
+  -75.728756
+ ],
  "411 legget dr|ottawa": [
   45.345278,
   -75.910403
+ ],
+ "411 roosevelt ave|ottawa": [
+  45.390528,
+  -75.756459
  ],
  "411 segun raji st|ottawa": [
   45.32286,
@@ -12200,6 +12485,14 @@
   45.365933,
   -75.943664
  ],
+ "4200 b loggers way|ottawa": [
+  45.392477,
+  -76.189555
+ ],
+ "4200 loggers way|ottawa": [
+  45.408116,
+  -76.209996
+ ],
  "421 famille-laporte ave|ottawa": [
   45.49822,
   -75.470977
@@ -12240,6 +12533,10 @@
  "424 velocity mews|ottawa": [
   45.363757,
   -75.933126
+ ],
+ "4240 innes rd|ottawa": [
+  45.457084,
+  -75.497262
  ],
  "425 blake blvd|ottawa": [
   45.434492,
@@ -12433,6 +12730,10 @@
   -75.943089
  ],
  "438 stargrass priv 436 stargrass priv|ottawa": null,
+ "4384 donnelly dr|ottawa": [
+  44.983162,
+  -75.793929
+ ],
  "439 les emmerson dr|ottawa": [
   45.258097,
   -75.7606
@@ -13263,6 +13564,10 @@
   45.434181,
   -75.744374
  ],
+ "5 hillview rd|ottawa": [
+  45.34793,
+  -75.818972
+ ],
  "5 norice st|ottawa": [
   45.339278,
   -75.754397
@@ -13676,6 +13981,10 @@
   45.269671,
   -75.892182
  ],
+ "518 b reflection st|ottawa": [
+  45.443292,
+  -75.517858
+ ],
  "518 harvest valley ave|ottawa": [
   45.448247,
   -75.468434
@@ -13865,6 +14174,10 @@
   45.44535,
   -75.468538
  ],
+ "5263 long island rd|ottawa": [
+  45.239355,
+  -75.698153
+ ],
  "527 turtle island cres|ottawa": [
   45.44508,
   -75.467984
@@ -13872,6 +14185,10 @@
  "528 concerto lane|ottawa": [
   45.256598,
   -75.746864
+ ],
+ "528 evered ave|ottawa": [
+  45.388272,
+  -75.749538
  ],
  "528 montjay, ch de|ottawa": [
   45.465897,
@@ -14135,6 +14452,10 @@
  "545 b bayview dr|ottawa": [
   45.493486,
   -76.094656
+ ],
+ "545 jewelweed dr|ottawa": [
+  45.294272,
+  -75.99021
  ],
  "545 princeton ave|ottawa": [
   45.38414,
@@ -14848,6 +15169,10 @@
   45.34968,
   -75.804803
  ],
+ "59 henry goulburn way|ottawa": [
+  45.250627,
+  -75.917693
+ ],
  "59 impasse leonard-page|gatineau": [
   45.577665,
   -75.396377
@@ -14979,6 +15304,10 @@
  "6 boulevard de lucerne|gatineau": [
   45.415384,
   -75.761105
+ ],
+ "6 foothills dr|ottawa": [
+  45.329153,
+  -75.813389
  ],
  "6 gurdwara rd|ottawa": [
   45.335252,
@@ -15370,6 +15699,10 @@
   45.444206,
   -75.466011
  ],
+ "615 noriker crt|ottawa": [
+  45.184554,
+  -75.84324
+ ],
  "615 paakanaak ave|ottawa": [
   45.304053,
   -75.599752
@@ -15540,6 +15873,10 @@
   45.22418,
   -75.599343
  ],
+ "624 b parkview rd|ottawa": [
+  45.38773,
+  -75.739901
+ ],
  "624 bridgeport ave|ottawa": [
   45.214404,
   -75.6841
@@ -15584,6 +15921,10 @@
  "626 inver lane|ottawa": [
   45.231625,
   -75.738061
+ ],
+ "627 akamina cir|ottawa": [
+  45.33162,
+  -75.929944
  ],
  "627 bouvardia cres|ottawa": [
   45.328062,
@@ -16096,6 +16437,10 @@
   45.262164,
   -75.687181
  ],
+ "652 paakanaak ave|ottawa": [
+  45.303573,
+  -75.60244
+ ],
  "6523 waterdown st|ottawa": [
   45.243804,
   -75.565447
@@ -16474,6 +16819,10 @@
   45.26522,
   -75.681809
  ],
+ "678 kenabeek terr|ottawa": [
+  45.252226,
+  -75.693763
+ ],
  "679 hosta dr|ottawa": [
   45.261167,
   -75.688426
@@ -16741,6 +17090,7 @@
   -75.860738
  ],
  "700 720 boulevard du carrefour app.rc 111|gatineau": null,
+ "700 bannermount ave|ottawa": null,
  "700 camargue priv|ottawa": null,
  "700 cope dr|ottawa": [
   45.27407,
@@ -17952,6 +18302,10 @@
   45.408919,
   -75.706473
  ],
+ "8 andover pl|ottawa": [
+  45.345489,
+  -75.755654
+ ],
  "8 assiniboine dr|ottawa": [
   45.350692,
   -75.721178
@@ -18559,6 +18913,10 @@
   45.242309,
   -75.746931
  ],
+ "8373 cooper hill rd|ottawa": [
+  45.27443,
+  -75.481862
+ ],
  "839 dick brown st|ottawa": [
   45.466119,
   -75.456426
@@ -18640,6 +18998,10 @@
   45.177534,
   -75.833539
  ],
+ "845 b forest st south|ottawa": [
+  45.361243,
+  -75.787515
+ ],
  "845 back bush terr|ottawa": [
   45.261094,
   -75.891276
@@ -18679,6 +19041,10 @@
  "847 pearly everlasting cres|ottawa": [
   45.177583,
   -75.834166
+ ],
+ "847 pinewood cres|ottawa": [
+  45.358007,
+  -75.793339
  ],
  "847 st-laurent blvd|ottawa": [
   45.433669,
@@ -18838,6 +19204,10 @@
  "858 rue notre-dame|gatineau": [
   45.479669,
   -75.603618
+ ],
+ "86 a orvigale rd|ottawa": [
+  45.378023,
+  -75.776434
  ],
  "86 bliss cres|ottawa": [
   45.28547,
@@ -19088,6 +19458,10 @@
   45.253559,
   -75.688366
  ],
+ "880 bebbs willow way|ottawa": [
+  45.295707,
+  -75.986616
+ ],
  "880 byron ave|ottawa": [
   45.378137,
   -75.773914
@@ -19127,6 +19501,10 @@
  "884 smyth rd|ottawa": [
   45.400448,
   -75.629371
+ ],
+ "885 bebbs willow way|ottawa": [
+  45.296566,
+  -75.986407
  ],
  "885 somerset st west|ottawa": [
   45.408694,
@@ -19550,6 +19928,10 @@
   45.29748,
   -75.983764
  ],
+ "921 mountmellick ave|ottawa": [
+  45.264907,
+  -75.889232
+ ],
  "9212 b parkway rd|ottawa": [
   45.262632,
   -75.560843
@@ -19574,6 +19956,10 @@
  "925 belfast rd|ottawa": [
   45.412076,
   -75.633563
+ ],
+ "929 mountmellick ave|ottawa": [
+  45.264705,
+  -75.889014
  ],
  "93 b tarquin cres|ottawa": [
   45.317955,
@@ -19787,6 +20173,10 @@
   45.30525,
   -75.601965
  ],
+ "96 glentoran way|ottawa": [
+  45.262951,
+  -75.892856
+ ],
  "96 jolliet, av|ottawa": [
   45.44243,
   -75.666599
@@ -19818,6 +20208,10 @@
  "960 teron rd|ottawa": [
   45.323589,
   -75.893082
+ ],
+ "961 b plante dr|ottawa": [
+  45.355165,
+  -75.660887
  ],
  "961 boulevard saint-joseph|gatineau": [
   45.468051,
@@ -19936,6 +20330,10 @@
   45.490869,
   -75.592423
  ],
+ "988 ralph hennessy ave|ottawa": [
+  45.267745,
+  -75.678617
+ ],
  "989 river rd|ottawa": [
   45.234561,
   -75.676442
@@ -20037,6 +20435,10 @@
   -75.690111
  ],
  "unit/lot 06 - 2858 munster rd|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 1 & 2 - 3115 palladium dr|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -20268,6 +20670,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 104 - 915 givenchy terr|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 105 - 1350 hemlock rd|ottawa": [
   45.420878,
   -75.690111
@@ -20304,6 +20710,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 105 - 913 givenchy terr|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 106 - 1220 old innes rd|ottawa": [
   45.420878,
   -75.690111
@@ -20325,6 +20735,10 @@
   -75.690111
  ],
  "unit/lot 106 - 850 great pond ave|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 106 - 911 givenchy terr|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -20353,6 +20767,10 @@
   -75.690111
  ],
  "unit/lot 107 - 848 great pond ave|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 107 - 909 givenchy terr|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -20385,6 +20803,10 @@
   -75.690111
  ],
  "unit/lot 108 - 907 givenchy terr|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 108w - 692 bouvardia cres|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -20440,6 +20862,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 11 - 604 akamina cir|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 11 - 720 prosper cir|ottawa": [
   45.420878,
   -75.690111
@@ -20481,6 +20907,10 @@
   -75.690111
  ],
  "unit/lot 110 - 842 great pond ave|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 110w - 671 bouvardia cres|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -20560,11 +20990,19 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 116 - 717 lavender st|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 116 - 852 tincture pl|ottawa": [
   45.420878,
   -75.690111
  ],
  "unit/lot 116 - 914 givenchy terr|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 116w - 683 bouvardia cres|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -20712,7 +21150,15 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 1262 - 110 place-d'orléans dr|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 127 - 1060 calendula pl|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 127 - 504 fuchsia st|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -20928,6 +21374,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 144c - 144 glentoran way|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 145c - 146 glentoran way|ottawa": [
   45.420878,
   -75.690111
@@ -21072,11 +21522,23 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 16 - 1014 hague row|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 16 - 104 craig duncan terr|ottawa": [
   45.420878,
   -75.690111
  ],
+ "unit/lot 16 - 1088 perrault rd|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 16 - 1247 fox valley rd|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 16 - 129 chandelle priv|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -21192,6 +21654,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 16x - 72 eugenia walk|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 17 - 1012 hague row|ottawa": [
   45.420878,
   -75.690111
@@ -21236,6 +21702,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 171 - 1044 canoe st|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 171 - 3226 starboard st|ottawa": [
   45.420878,
   -75.690111
@@ -21245,6 +21715,10 @@
   -75.690111
  ],
  "unit/lot 171w - 657 bouvardia cres|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 172 - 1042 canoe st|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -21288,6 +21762,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 17f - 818 antonio farley st|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 18 - 213 beachburg lane|ottawa": [
   45.420878,
   -75.690111
@@ -21305,6 +21783,10 @@
   -75.690111
  ],
  "unit/lot 18 - 543 promontory pl|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 18 - 554 villanelle rd|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -21420,6 +21902,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 190 - 1026 canoe st|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 190 - 104 viburnum terr|ottawa": [
   45.420878,
   -75.690111
@@ -21485,6 +21971,10 @@
   -75.690111
  ],
  "unit/lot 2-15 - 568 paakanaak ave|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 2-17 - 564 paakanaak ave|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -21616,6 +22106,14 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 21 - 1839 regional road 174|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 21 - 201 beachburg lane|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 21 - 241 ketchikan cres|ottawa": [
   45.420878,
   -75.690111
@@ -21673,6 +22171,10 @@
   -75.690111
  ],
  "unit/lot 2101 l - 1800 glenroy gilbert dr #1|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 213 - 321 jollity cres|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -21888,6 +22390,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 25 - 1461 whitlow grass way|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 25 - 157 massalia cres|ottawa": [
   45.420878,
   -75.690111
@@ -21896,7 +22402,15 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 25 - 206 beachburg lane|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 25 - 243 hannam bud way|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 25 - 2560 sixth line rd|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -22229,6 +22743,10 @@
   -75.690111
  ],
  "unit/lot 30 - 246 symphony way|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 30 - 502 dowsley dr|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -22808,6 +23326,14 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 4-02 - 504 montjay rd|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 4-06 - 100 massalia cres|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 4-07 - 104 massalia cres|ottawa": [
   45.420878,
   -75.690111
@@ -23156,6 +23682,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 47 - 566 montrichard rd|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 47 - 609 hatch cove lane|ottawa": [
   45.420878,
   -75.690111
@@ -23320,6 +23850,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 5-46 - 564 montrichard rd|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 5-56 - 571 montrichard rd|ottawa": [
   45.420878,
   -75.690111
@@ -23345,6 +23879,10 @@
   -75.690111
  ],
  "unit/lot 50 - 516 hickorynut lane|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 50 - 637 akamina cir|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -23708,6 +24246,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 57 - 573 montrichard rd|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 57 - 638 hatch cove lane|ottawa": [
   45.420878,
   -75.690111
@@ -23729,6 +24271,10 @@
   -75.690111
  ],
  "unit/lot 57 - 918 locomotion lane|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 57f - 1142 canot d'écorce st|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -23781,6 +24327,10 @@
   -75.690111
  ],
  "unit/lot 58 - 916 locomotion lane|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 58f - 1146 canot d'écorce st|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -23848,6 +24398,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 6 - 1370 clyde ave|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 6 - 1626 stittsville main st|ottawa": [
   45.420878,
   -75.690111
@@ -23884,6 +24438,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 6 - 845 dick brown st|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 6 - 940 moonrise terr|ottawa": [
   45.420878,
   -75.690111
@@ -23901,6 +24459,10 @@
   -75.690111
  ],
  "unit/lot 60 - 234 symphony way|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 60 - 2471 goldhawk dr|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -24017,6 +24579,10 @@
   -75.690111
  ],
  "unit/lot 63a - 714 kenny gordon ave|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 63f - 3369 lévrier walk|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -24512,6 +25078,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 75w - 330 solidago mews|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 76 - 715 pixelview walk|ottawa": [
   45.420878,
   -75.690111
@@ -24557,6 +25127,10 @@
   -75.690111
  ],
  "unit/lot 78 - 957 gosling pond cres|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 78h - 921 crested lark way|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -24721,6 +25295,10 @@
   -75.690111
  ],
  "unit/lot 84 - 500 hings lane|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot 84 - 589 motif cres|ottawa": [
   45.420878,
   -75.690111
  ],
@@ -25184,6 +25762,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot 97 - 929 givenchy terr|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot 98 - 102 glentoran way|ottawa": [
   45.420878,
   -75.690111
@@ -25260,6 +25842,10 @@
   45.420878,
   -75.690111
  ],
+ "unit/lot c - 2184 c melfort st|ottawa": [
+  45.420878,
+  -75.690111
+ ],
  "unit/lot c5 - 4828 bank st|ottawa": [
   45.420878,
   -75.690111
@@ -25277,6 +25863,10 @@
   -75.690111
  ],
  "unit/lot g003 - 4210 innes rd|ottawa": [
+  45.420878,
+  -75.690111
+ ],
+ "unit/lot l4 - 2025 mer-bleue rd|ottawa": [
   45.420878,
   -75.690111
  ],
