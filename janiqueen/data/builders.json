@@ -1887,21 +1887,6 @@
   "source": "website",
   "website": "https://longwoodbuilders.com"
  },
- "luciano-carpentry": {
-  "checked": "2026-11-20",
-  "emails": [
-   "info@lucianocarpentry.com"
-  ],
-  "homes": 0,
-  "last": "2023-04",
-  "name": "Luciano Carpentry Inc.",
-  "phones": [
-   "613-229-0391"
-  ],
-  "sites": 1,
-  "source": "website",
-  "website": "https://www.lucianocarpentry.com"
- },
  "lundy": {
   "checked": "2026-11-20",
   "homes": 0,
@@ -2172,7 +2157,7 @@
   "phones": [
    "613-230-7051"
   ],
-  "sites": 75,
+  "sites": 70,
   "source": "manual",
   "website": "https://www.minto.com/ottawa"
  },
@@ -2329,32 +2314,12 @@
   "source": "website",
   "website": "https://mrfoundation.com"
  },
- "msr": {
-  "checked": "2026-11-20",
-  "emails": [
-   "info@msrottawa.com"
-  ],
-  "homes": 0,
-  "last": "2022-03",
-  "name": "Msr Ottawa",
-  "phones": [
-   "613-230-4888"
-  ],
-  "sites": 1,
-  "source": "website",
-  "website": "https://msrottawa.com"
- },
  "navstar": {
   "checked": "2026-11-20",
   "homes": 8,
   "last": "2018-10",
   "name": "Navstar Homes",
   "sites": 0
- },
- "noah-s-and-investments": {
-  "checked": "2026-11-20",
-  "name": "Noah'S Construction And Investments Inc.",
-  "sites": 1
  },
  "oakwood-builders": {
   "checked": "2026-11-20",
@@ -2705,7 +2670,7 @@
   "phones": [
    "613-739-7111"
   ],
-  "sites": 102,
+  "sites": 100,
   "source": "manual",
   "website": "https://www.richcraft.com"
  },
