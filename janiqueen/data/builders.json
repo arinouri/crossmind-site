@@ -86,11 +86,6 @@
   "name": "2793241 Ontario Inc.",
   "sites": 0
  },
- "360-degree": {
-  "checked": "2026-11-20",
-  "name": "360 Degree Development",
-  "sites": 1
- },
  "4176855": {
   "checked": "2026-11-20",
   "homes": 16,
@@ -1774,13 +1769,6 @@
   "name": "Kuang, Randy",
   "sites": 0
  },
- "labelle-tents": {
-  "checked": "2026-11-20",
-  "homes": 0,
-  "last": "2023-09",
-  "name": "Labelle Tents Inc.",
-  "sites": 1
- },
  "laka-design-and-drafting": {
   "checked": "2026-11-20",
   "homes": 0,
@@ -2103,16 +2091,6 @@
   "name": "Mcnolty Mechanical Inc.",
   "sites": 1
  },
- "mel-hetherington-general": {
-  "checked": "2026-11-20",
-  "name": "Mel Hetherington General Construction",
-  "phones": [
-   "613-276-3000"
-  ],
-  "sites": 1,
-  "source": "website",
-  "website": "https://www.melhetherington.com"
- },
  "metric": {
   "checked": "2026-11-20",
   "emails": [
@@ -2157,7 +2135,7 @@
   "phones": [
    "613-230-7051"
   ],
-  "sites": 70,
+  "sites": 69,
   "source": "manual",
   "website": "https://www.minto.com/ottawa"
  },
@@ -3297,7 +3275,7 @@
   "homes": 1,
   "last": "2021-03",
   "name": "Waterdon Construction",
-  "sites": 4
+  "sites": 3
  },
  "watko": {
   "checked": "2026-11-20",
