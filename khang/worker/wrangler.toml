@@ -1,0 +1,15 @@
+name = "recall-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://crossmind.ca"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "recall"
+database_id = "PASTE_D1_DATABASE_ID_HERE"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "recall-media"
