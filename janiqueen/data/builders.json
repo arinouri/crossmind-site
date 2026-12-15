@@ -594,7 +594,7 @@
   "phones": [
    "613-518-1864"
   ],
-  "sites": 42,
+  "sites": 38,
   "source": "manual",
   "website": "https://caivan.com"
  },
@@ -610,7 +610,7 @@
   "phones": [
    "613-518-1864"
   ],
-  "sites": 27,
+  "sites": 16,
   "source": "manual",
   "website": "https://caivan.com"
  },
@@ -1134,7 +1134,7 @@
   "homes": 1920,
   "last": "2023-10",
   "name": "Eq Homes",
-  "sites": 8,
+  "sites": 5,
   "source": "website",
   "website": "https://eqhomes.ca"
  },
@@ -1513,7 +1513,7 @@
    "613-260-8818",
    "613-425-0880"
   ],
-  "sites": 29,
+  "sites": 28,
   "source": "website",
   "website": "https://hnhomes.com"
  },
@@ -1682,13 +1682,6 @@
   "homes": 4,
   "last": "2022-09",
   "name": "Johnston-Main, Frank",
-  "sites": 1
- },
- "jones-bros": {
-  "checked": "2026-11-20",
-  "homes": 0,
-  "last": "2020-07",
-  "name": "Jones Bros Construction Inc.",
   "sites": 1
  },
  "jp-gravel": {
@@ -2135,7 +2128,7 @@
   "phones": [
    "613-230-7051"
   ],
-  "sites": 69,
+  "sites": 68,
   "source": "manual",
   "website": "https://www.minto.com/ottawa"
  },
@@ -2648,7 +2641,7 @@
   "phones": [
    "613-739-7111"
   ],
-  "sites": 100,
+  "sites": 98,
   "source": "manual",
   "website": "https://www.richcraft.com"
  },

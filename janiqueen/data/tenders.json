@@ -1,6 +1,20 @@
 {
  "tenders": [
   {
+   "buyer": "Ville de Gatineau.",
+   "closing": "2026-12-15T14:00",
+   "contact": "",
+   "email": "",
+   "local": true,
+   "phone": "",
+   "published": "2026-11-05",
+   "ref": "2026SP467",
+   "source": "Québec (SEAO)",
+   "title": "Service de nettoyage de sites liés à l’itinérance",
+   "url": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=da5911d5-3e41-460f-b1d0-3b057b250b3b",
+   "where": ""
+  },
+  {
    "buyer": "Department of Public Works and Government Services (PSPC)",
    "closing": "2026-12-22T14:00",
    "contact": "Barrett, Shauna (SPAC/PSPC) (elle-la / she-her)",
@@ -13,6 +27,20 @@
    "title": "EJ196-260987_Janitorial Services Walkley Rd Admiral Building_NCR",
    "url": "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110031154?anId=ANONYMOUS",
    "where": "National Capital Region (NCR)"
+  },
+  {
+   "buyer": "Société de Transport de l'Outaouais.",
+   "closing": "2027-01-11T14:00",
+   "contact": "",
+   "email": "",
+   "local": true,
+   "phone": "",
+   "published": "2026-12-11",
+   "ref": "DS2026-167-03",
+   "source": "Québec (SEAO)",
+   "title": "ENTRETIEN MÉNAGER STO",
+   "url": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=98b0671c-34ed-4559-8d5d-7ac2f7c953a8",
+   "where": "Gatineau"
   },
   {
    "buyer": "National Research Council of Canada (NRC)",
@@ -85,5 +113,5 @@
    "where": "British Columbia · Alberta"
   }
  ],
- "updated": "2026-12-14T00:54Z"
+ "updated": "2026-12-15T06:39Z"
 }
