@@ -77,7 +77,7 @@
   "homes": 0,
   "last": "2021-06",
   "name": "2592935 Ontario Inc.",
-  "sites": 21
+  "sites": 20
  },
  "2793241-ontario": {
   "checked": "2026-11-20",
@@ -307,7 +307,7 @@
   "homes": 0,
   "last": "2018-06",
   "name": "Avicor Construction",
-  "sites": 3
+  "sites": 2
  },
  "barbican": {
   "checked": "2026-11-20",
@@ -1513,7 +1513,7 @@
    "613-260-8818",
    "613-425-0880"
   ],
-  "sites": 28,
+  "sites": 27,
   "source": "website",
   "website": "https://hnhomes.com"
  },
@@ -2054,7 +2054,7 @@
   "homes": 70,
   "last": "2023-07",
   "name": "Mcdonald Bros. Construction Inc.",
-  "sites": 1
+  "sites": 0
  },
  "mcdonald-brothers": {
   "checked": "2026-11-20",
@@ -2641,7 +2641,7 @@
   "phones": [
    "613-739-7111"
   ],
-  "sites": 98,
+  "sites": 97,
   "source": "manual",
   "website": "https://www.richcraft.com"
  },

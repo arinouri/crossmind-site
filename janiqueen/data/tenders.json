@@ -1,20 +1,6 @@
 {
  "tenders": [
   {
-   "buyer": "Ville de Gatineau.",
-   "closing": "2026-12-15T14:00",
-   "contact": "",
-   "email": "",
-   "local": true,
-   "phone": "",
-   "published": "2026-11-05",
-   "ref": "2026SP467",
-   "source": "Québec (SEAO)",
-   "title": "Service de nettoyage de sites liés à l’itinérance",
-   "url": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=da5911d5-3e41-460f-b1d0-3b057b250b3b",
-   "where": ""
-  },
-  {
    "buyer": "Department of Public Works and Government Services (PSPC)",
    "closing": "2026-12-22T14:00",
    "contact": "Barrett, Shauna (SPAC/PSPC) (elle-la / she-her)",
@@ -110,8 +96,8 @@
    "source": "Federal (CanadaBuys)",
    "title": "Parks Canada Agency Supply Arrangement - Extraction, Air Separation, Stratification and Propagation of Whitebark and Limber Pine Seeds, Mountain Parks Region",
    "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=PW-23-01027079",
-   "where": "British Columbia · Alberta"
+   "where": "Alberta · British Columbia"
   }
  ],
- "updated": "2026-12-15T06:39Z"
+ "updated": "2026-12-16T04:19Z"
 }
