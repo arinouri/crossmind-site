@@ -716,7 +716,7 @@
   "homes": 15,
   "last": "2023-03",
   "name": "Cartesian Homes Inc.",
-  "sites": 1
+  "sites": 0
  },
  "cassidy-e-w": {
   "checked": "2026-11-20",
@@ -1223,7 +1223,7 @@
   "phones": [
    "613-762-0655"
   ],
-  "sites": 7,
+  "sites": 6,
   "source": "website",
   "website": "https://fjconstruction.ca"
  },
@@ -1719,7 +1719,7 @@
   "homes": 5,
   "last": "2021-11",
   "name": "Kiewit Eurovia Vinci Ottawa Partnership",
-  "sites": 2
+  "sites": 1
  },
  "klinger": {
   "checked": "2026-11-20",
@@ -1966,7 +1966,7 @@
    "613-569-0093",
    "613-569-1366"
   ],
-  "sites": 13,
+  "sites": 12,
   "source": "website",
   "website": "https://marant.ca"
  },
@@ -2212,7 +2212,7 @@
   "phones": [
    "613-591-7505"
   ],
-  "sites": 2,
+  "sites": 1,
   "source": "website",
   "website": "https://modernniagara.com"
  },
@@ -2281,7 +2281,7 @@
   "phones": [
    "613-746-7300"
   ],
-  "sites": 2,
+  "sites": 1,
   "source": "website",
   "website": "https://mrfoundation.com"
  },
@@ -2329,7 +2329,7 @@
   "homes": 8,
   "last": "2023-10",
   "name": "Ogc Ltd.",
-  "sites": 3
+  "sites": 2
  },
  "omega": {
   "checked": "2026-11-20",
@@ -2641,7 +2641,7 @@
   "phones": [
    "613-739-7111"
   ],
-  "sites": 97,
+  "sites": 95,
   "source": "manual",
   "website": "https://www.richcraft.com"
  },
