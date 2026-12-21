@@ -29,18 +29,18 @@
    "where": "Gatineau"
   },
   {
-   "buyer": "National Research Council of Canada (NRC)",
-   "closing": "2026-12-21T14:00",
-   "contact": "Roxanne Azzi Abboud",
-   "email": "Roxanne.AzziAbboud@nrc-cnrc.gc.ca",
-   "local": false,
-   "phone": "613299-9650",
-   "published": "2026-11-25",
-   "ref": "cb-26-23007556",
-   "source": "Federal (CanadaBuys)",
-   "title": "Janitorial Services for Saskatoon",
-   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=cb-26-23007556",
-   "where": "Saskatoon"
+   "buyer": "Ville de Gatineau.",
+   "closing": "2027-01-12T14:00",
+   "contact": "",
+   "email": "",
+   "local": true,
+   "phone": "",
+   "published": "2026-11-05",
+   "ref": "2026SP467",
+   "source": "Québec (SEAO)",
+   "title": "Service de nettoyage de sites liés à l’itinérance",
+   "url": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=da5911d5-3e41-460f-b1d0-3b057b250b3b",
+   "where": ""
   },
   {
    "buyer": "Department of the Environment (ECCC )",
@@ -85,6 +85,20 @@
    "where": "Quebec (except NCR)"
   },
   {
+   "buyer": "National Research Council of Canada (NRC)",
+   "closing": "2027-01-11T14:00",
+   "contact": "Roxanne Azzi Abboud",
+   "email": "Roxanne.AzziAbboud@nrc-cnrc.gc.ca",
+   "local": false,
+   "phone": "613299-9650",
+   "published": "2026-11-25",
+   "ref": "cb-26-23007556",
+   "source": "Federal (CanadaBuys)",
+   "title": "Janitorial Services for Saskatoon",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=cb-26-23007556",
+   "where": "Saskatoon"
+  },
+  {
    "buyer": "Parks Canada",
    "closing": "2100-03-31T16:00",
    "contact": "Taylor, Ryan",
@@ -96,8 +110,8 @@
    "source": "Federal (CanadaBuys)",
    "title": "Parks Canada Agency Supply Arrangement - Extraction, Air Separation, Stratification and Propagation of Whitebark and Limber Pine Seeds, Mountain Parks Region",
    "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=PW-23-01027079",
-   "where": "British Columbia · Alberta"
+   "where": "Alberta · British Columbia"
   }
  ],
- "updated": "2026-12-20T15:15Z"
+ "updated": "2026-12-21T18:57Z"
 }
