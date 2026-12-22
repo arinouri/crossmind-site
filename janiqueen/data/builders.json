@@ -45,7 +45,7 @@
   "sites": 0
  },
  "2427450-ontario": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 7,
   "last": "2020-09",
   "name": "2427450 Ontario Inc.",
@@ -80,7 +80,7 @@
   "sites": 20
  },
  "2793241-ontario": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 10,
   "last": "2023-12",
   "name": "2793241 Ontario Inc.",
@@ -101,7 +101,7 @@
   "sites": 1
  },
  "7184841": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 7,
   "last": "2023-07",
   "name": "7184841 Canada Inc.",
@@ -260,7 +260,7 @@
   "sites": 0
  },
  "arterra": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 6,
   "last": "2020-01",
   "name": "Arterra Homes Inc.",
@@ -282,7 +282,7 @@
   "sites": 0
  },
  "ashcroft-eastboro": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 9,
   "last": "2022-05",
   "name": "Ashcroft Homes -Eastboro Inc.",
@@ -434,7 +434,7 @@
   "website": "https://www.bravar.com"
  },
  "brian-shane": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 7,
   "last": "2022-09",
   "name": "Brian Shane Construction Limited",
@@ -506,7 +506,7 @@
   "website": "https://ottawatourism.ca"
  },
  "built-by-bellagio": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 5,
   "last": "2023-07",
   "name": "Built By Bellagio Inc.",
@@ -730,7 +730,7 @@
   "website": "https://cassidyinc.com"
  },
  "castelo-custom": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 5,
   "last": "2021-10",
   "name": "Castelo Custom Homes",
@@ -915,7 +915,7 @@
   "sites": 0
  },
  "de-marco": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 8,
   "last": "2022-12",
   "name": "De Marco Construction",
@@ -1126,11 +1126,16 @@
   "website": "https://www.ellisdon.com"
  },
  "emrye": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
+  "emails": [
+   "info@emrye.com"
+  ],
   "homes": 5,
   "last": "2022-05",
   "name": "Emrye Inc.",
-  "sites": 0
+  "sites": 0,
+  "source": "website",
+  "website": "https://www.emrye.com"
  },
  "eq": {
   "checked": "2026-11-20",
@@ -1215,7 +1220,7 @@
   "website": "https://figurr.ca"
  },
  "finishing-touch": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 8,
   "last": "2021-06",
   "name": "The Finishing Touch Construction",
@@ -1264,7 +1269,7 @@
   "website": "https://gbagroup.ca"
  },
  "gemstone": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 7,
   "last": "2021-10",
   "name": "Gemstone Developments",
@@ -1439,14 +1444,14 @@
   "website": "https://www.grizzlyhomes.com"
  },
  "gsc": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 7,
   "last": "2020-08",
   "name": "Gsc Construction",
   "sites": 0
  },
  "guildcrest": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 10,
   "last": "2023-07",
   "name": "Guildcrest Homes",
@@ -1479,7 +1484,7 @@
   "website": "https://habitat.ca"
  },
  "habitations-leclair": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 9,
   "last": "2021-04",
   "name": "Habitations Leclair",
@@ -1500,7 +1505,7 @@
   "website": "http://haslettconstruction.com"
  },
  "helmer-shelley": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 8,
   "last": "2018-07",
   "name": "Helmer, Shelley",
@@ -1524,7 +1529,7 @@
   "website": "https://hnhomes.com"
  },
  "hobin-built-2518474-ontario": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 8,
   "last": "2020-12",
   "name": "Hobin Built / 2518474 Ontario Limited",
@@ -1542,17 +1547,8 @@
   "source": "website",
   "website": "https://www.hollandhomes.com"
  },
- "homestead-land-holdings": {
-  "checked": "2026-12-21",
-  "homes": 0,
-  "last": "2020-02",
-  "name": "Homestead Land Holdings",
-  "sites": 1,
-  "source": "website",
-  "website": "https://www.homestead.ca"
- },
  "house-legends": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 5,
   "last": "2021-07",
   "name": "House Legends Construction Limited",
@@ -1656,7 +1652,7 @@
   "sites": 0
  },
  "jo-peach": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 10,
   "last": "2019-05",
   "name": "Jo Peach Construction",
@@ -1710,14 +1706,14 @@
   "sites": 1
  },
  "kenvest": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 8,
   "last": "2023-08",
   "name": "Kenvest Developments Inc.",
   "sites": 0
  },
  "kenwood": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 8,
   "last": "2018-05",
   "name": "Kenwood Homes Inc.",
@@ -1767,7 +1763,7 @@
   "sites": 7
  },
  "kuang-randy": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 7,
   "last": "2021-07",
   "name": "Kuang, Randy",
@@ -1825,7 +1821,7 @@
   "website": "https://www.larchwood.ca"
  },
  "legault-builders": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 7,
   "last": "2021-03",
   "name": "Legault Builders",
@@ -1834,7 +1830,7 @@
   "website": "https://www.legaultbuilders.ca"
  },
  "lemay-maisons-lemay": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 9,
   "last": "2018-03",
   "name": "Lemay Homes-Maisons Lemay",
@@ -1855,7 +1851,7 @@
   "sites": 0
  },
  "lockwood-brothers": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 6,
   "last": "2023-07",
   "name": "Lockwood Brothers Construction",
@@ -2008,7 +2004,7 @@
   "homes": 29735,
   "last": "2023-11",
   "name": "Mattamy Limited",
-  "sites": 71,
+  "sites": 69,
   "source": "website",
   "website": "https://mattamyhomes.com"
  },
@@ -2212,7 +2208,7 @@
   "website": "https://www.mistralgroup.ca"
  },
  "moda-c-o-staltari-commercial-real-estate": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 6,
   "last": "2022-04",
   "name": "Moda Development Corp.  C/O Staltari Commercial Real Estate Corp.",
@@ -2315,7 +2311,7 @@
   "website": "https://mrfoundation.com"
  },
  "navstar": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 8,
   "last": "2018-10",
   "name": "Navstar Homes",
@@ -2361,7 +2357,7 @@
   "sites": 2
  },
  "omega": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 6,
   "last": "2023-08",
   "name": "Omega Homes",
@@ -2672,7 +2668,7 @@
   "phones": [
    "613-739-7111"
   ],
-  "sites": 95,
+  "sites": 93,
   "source": "manual",
   "website": "https://www.richcraft.com"
  },
@@ -2795,7 +2791,7 @@
   "website": "https://recl.ca"
  },
  "roof-over-head": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 7,
   "last": "2020-06",
   "name": "Roof Over Head Developments Inc.",
@@ -2822,7 +2818,7 @@
   "website": "https://seymourpacific.ca"
  },
  "sherbrooke-urban": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 5,
   "last": "2020-09",
   "name": "Sherbrooke Urban Developments Ltd.",
@@ -3058,7 +3054,7 @@
   "sites": 0
  },
  "theriault-design": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 6,
   "last": "2020-08",
   "name": "Theriault Design",
@@ -3098,7 +3094,7 @@
   "sites": 2
  },
  "trigal": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 7,
   "last": "2019-05",
   "name": "Trigal Construction",
@@ -3146,7 +3142,7 @@
   "sites": 1
  },
  "u-and-i-builders": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 8,
   "last": "2021-09",
   "name": "U & I Builders Ltd.",
@@ -3188,7 +3184,7 @@
    "613-723-1675",
    "613-672-8154"
   ],
-  "sites": 8,
+  "sites": 7,
   "source": "website",
   "website": "https://uniformdevelopments.com"
  },
@@ -3251,7 +3247,7 @@
   "website": "https://urbandale.com"
  },
  "urbanlux": {
-  "checked": "2026-11-20",
+  "checked": "2026-12-22",
   "homes": 7,
   "last": "2018-11",
   "name": "Urbanlux Homes Inc.",
