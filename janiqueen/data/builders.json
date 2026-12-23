@@ -605,7 +605,7 @@
   "phones": [
    "613-518-1864"
   ],
-  "sites": 16,
+  "sites": 15,
   "source": "manual",
   "website": "https://caivan.com"
  },
@@ -795,7 +795,7 @@
   "phones": [
    "613-233-6030"
   ],
-  "sites": 96,
+  "sites": 95,
   "source": "manual",
   "website": "https://www.claridgehomes.com"
  },
@@ -2153,7 +2153,7 @@
   "phones": [
    "613-230-7051"
   ],
-  "sites": 60,
+  "sites": 57,
   "source": "manual",
   "website": "https://www.minto.com/ottawa"
  },
@@ -3099,11 +3099,6 @@
   "last": "2019-05",
   "name": "Trigal Construction",
   "sites": 0
- },
- "trottier": {
-  "checked": "2026-12-21",
-  "name": "Trottier Construction",
-  "sites": 1
  },
  "tsh-custom-c-o-tim-streek": {
   "checked": "2026-12-21",
