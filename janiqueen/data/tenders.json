@@ -85,6 +85,20 @@
    "where": "Saskatoon"
   },
   {
+   "buyer": "Department of Transport (TC)",
+   "closing": "2027-02-01T12:00",
+   "contact": "Suzanne LeBreton",
+   "email": "suzanne.lebreton@tc.gc.ca",
+   "local": false,
+   "phone": "",
+   "published": "2026-12-24",
+   "ref": "cb-494-86608318",
+   "source": "Federal (CanadaBuys)",
+   "title": "Janitorial Services for the Sept-Îles Airport",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=cb-494-86608318",
+   "where": "Sept-Îles"
+  },
+  {
    "buyer": "Parks Canada",
    "closing": "2100-03-31T16:00",
    "contact": "Taylor, Ryan",
@@ -99,5 +113,5 @@
    "where": "British Columbia · Alberta"
   }
  ],
- "updated": "2026-12-24T16:30Z"
+ "updated": "2026-12-25T16:35Z"
 }
