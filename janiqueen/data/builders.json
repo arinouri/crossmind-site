@@ -302,7 +302,7 @@
   "homes": 0,
   "last": "2018-06",
   "name": "Avicor Construction",
-  "sites": 2
+  "sites": 1
  },
  "barbican": {
   "checked": "2026-12-21",
@@ -369,14 +369,6 @@
   "last": "2021-05",
   "name": "Beechwood Commercial Inc.",
   "sites": 1
- },
- "belfor-property-restoration": {
-  "checked": "2026-12-21",
-  "homes": 0,
-  "last": "2023-08",
-  "name": "Belfor Property Restoration",
-  "sites": 1,
-  "website": null
  },
  "bgis": {
   "checked": "2026-12-21",
@@ -1578,7 +1570,7 @@
   "homes": 0,
   "last": "2023-06",
   "name": "Innovative Construction Inc.",
-  "sites": 5
+  "sites": 4
  },
  "interior-contracting-and-managment": {
   "checked": "2026-12-21",
@@ -2153,7 +2145,7 @@
   "phones": [
    "613-230-7051"
   ],
-  "sites": 57,
+  "sites": 56,
   "source": "manual",
   "website": "https://www.minto.com/ottawa"
  },
@@ -2491,7 +2483,7 @@
   "homes": 0,
   "last": "2023-12",
   "name": "Pcl Constructors Canada Inc.",
-  "sites": 29
+  "sites": 28
  },
  "pcl-ed-a-joint-venture": {
   "checked": "2026-12-21",
@@ -3027,7 +3019,7 @@
   "phones": [
    "613-821-0768"
   ],
-  "sites": 30,
+  "sites": 29,
   "source": "website",
   "website": "https://terlin.ca"
  },
