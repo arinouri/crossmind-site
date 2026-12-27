@@ -1137,7 +1137,7 @@
   "homes": 1920,
   "last": "2023-10",
   "name": "Eq Homes",
-  "sites": 5,
+  "sites": 4,
   "source": "website",
   "website": "https://eqhomes.ca"
  },
@@ -2286,22 +2286,6 @@
   "source": "website",
   "website": "https://www.mplundy.com"
  },
- "mr-foundation": {
-  "checked": "2026-11-20",
-  "emails": [
-   "info@mrfoundation.com",
-   "reception@mrfoundation.com"
-  ],
-  "homes": 0,
-  "last": "2023-12",
-  "name": "Mr Foundation Inc.",
-  "phones": [
-   "613-746-7300"
-  ],
-  "sites": 1,
-  "source": "website",
-  "website": "https://mrfoundation.com"
- },
  "navstar": {
   "checked": "2026-12-22",
   "homes": 8,
@@ -2576,7 +2560,7 @@
   "homes": 0,
   "last": "2023-12",
   "name": "Prisma Construction",
-  "sites": 28
+  "sites": 27
  },
  "projex-design-build": {
   "checked": "2026-12-21",
