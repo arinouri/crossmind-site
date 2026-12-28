@@ -480,11 +480,6 @@
   "source": "website",
   "website": "https://bruyereconstruction.com"
  },
- "buchholz-dean": {
-  "checked": "2026-12-21",
-  "name": "Buchholz, Dean",
-  "sites": 1
- },
  "builders": {
   "checked": "2026-11-20",
   "emails": [
@@ -897,7 +892,7 @@
   "homes": 2575,
   "last": "2023-11",
   "name": "Dcr Phoenix Development Corporation Limited",
-  "sites": 15
+  "sites": 14
  },
  "dcr-phoenix-rentals": {
   "checked": "2026-12-21",
@@ -1571,11 +1566,6 @@
   "last": "2023-06",
   "name": "Innovative Construction Inc.",
   "sites": 4
- },
- "interior-contracting-and-managment": {
-  "checked": "2026-12-21",
-  "name": "Interior Contracting & Managment Inc.",
-  "sites": 1
  },
  "ironclad": {
   "checked": "2026-12-21",
@@ -2644,7 +2634,7 @@
   "phones": [
    "613-739-7111"
   ],
-  "sites": 93,
+  "sites": 92,
   "source": "manual",
   "website": "https://www.richcraft.com"
  },
