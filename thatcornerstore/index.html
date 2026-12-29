@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>That Corner Store × Crossmind: redesign concept</title>
+<meta name="description" content="A website redesign concept by Crossmind for That Corner Store in Barrhaven, Ottawa. Not the store's official site.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#EDC41E">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bowlby One";src:url(fonts/bowlby-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cabin;src:url(fonts/cabin-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* Palette is sampled from the store's own logo: navy, teal-blue, yellow. Red-orange is only ever the arrow and the leaf. */
+:root{--navy:#192D50;--blue:#007799;--sky:#D6ECF2;--yellow:#EDC41E;--red:#F14827;--white:#fff;
+--pad:max(22px,calc((100vw - 1240px)/2));--f-d:"Bowlby One","Arial Black",sans-serif;--f-b:Cabin,"Gill Sans","Trebuchet MS",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+body{margin:0;background:var(--white);color:var(--navy);font:400 18px/1.55 var(--f-b);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.locked{overflow:hidden}
+h1,h2,h3,p,ul,figure,blockquote,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+h1,h2{font-family:var(--f-d);font-weight:400;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,60px)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.onnavy :focus-visible,.onblue :focus-visible{outline-color:var(--yellow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--navy);color:#fff;border:2px solid var(--navy)}
+.btn:hover{background:#0f1f3b}
+.btn.line{background:transparent;color:var(--navy)}
+.btn.line:hover{background:var(--navy);color:#fff}
+
+/* logo */
+.logo{display:block;overflow:visible}
+.logo .w1,.logo .w3{fill:var(--navy)}.logo .w2{fill:var(--blue)}.logo .ar,.logo .lf{fill:var(--red)}
+.logo.inv .w1,.logo.inv .w3{fill:#fff}.logo.inv .w2{fill:var(--yellow)}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;display:none;cursor:pointer}
+#intro.on{display:block}
+#intro .sheet{position:absolute;inset:0;background:var(--yellow)}
+#intro svg{position:absolute;left:50%;top:50%;width:min(74vw,520px);height:auto;margin:0;transform:translate(-50%,-50%);transform-origin:0 0}
+#intro .w1,#intro .w2,#intro .w3,#intro .lf{transform-box:fill-box;transform-origin:center;opacity:0}
+#intro .plug{stroke:var(--navy);stroke-width:7}
+#intro.play .plug{animation:gone .01s linear 1.27s both}
+@keyframes gone{from{visibility:visible}to{visibility:hidden}}
+#intro .sweep{stroke-dasharray:1;stroke-dashoffset:1}
+#intro .pop{opacity:0;stroke:var(--yellow);stroke-width:7;stroke-linecap:round;transform-box:view-box;transform-origin:413px 112px}
+#intro.play .w1{animation:stamp .3s cubic-bezier(.2,1.5,.4,1) .08s both}
+#intro.play .w2{animation:slide .3s cubic-bezier(.2,1.3,.4,1) .34s both}
+#intro.play .w3{animation:stampup .3s cubic-bezier(.2,1.5,.4,1) .58s both}
+#intro.play .sweep{animation:sweep .3s cubic-bezier(.5,0,.2,1) .92s both}
+#intro.play .all{animation:knock .22s ease-out 1.17s;transform-box:fill-box;transform-origin:20% 60%}
+#intro.play .lf{animation:dink .42s cubic-bezier(.2,1.9,.4,1) 1.24s both}
+#intro.play .pop{animation:burst .4s ease-out 1.26s forwards}
+@keyframes stamp{from{opacity:0;transform:translateY(-70px) scale(1.12)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes stampup{from{opacity:0;transform:translateY(70px) scale(1.12)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateX(90px)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes sweep{to{stroke-dashoffset:0}}
+@keyframes knock{0%,100%{transform:none}40%{transform:translate(5px,-7px) rotate(1.2deg)}}
+@keyframes dink{from{opacity:0;transform:scale(0) rotate(-50deg)}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes burst{from{opacity:1;transform:scale(.55)}60%{opacity:1}to{opacity:0;transform:scale(1.25)}}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--yellow);display:flex;align-items:center;gap:28px;padding:12px var(--pad)}
+.home{border:0;background:none;padding:0;cursor:pointer;flex:none}
+.home .logo{width:92px;height:auto}
+.top nav{margin-left:auto;display:flex;gap:28px;font-weight:600}
+.top nav a{text-decoration:none;padding:10px 0}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.top .btn{min-height:46px;padding:0 18px}
+.waiting .home .logo{visibility:hidden}
+
+/* hero: the photo sits in the corner and the logo's arrow swings round it into the shop */
+.hero{background:var(--yellow);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(56px,8vw,120px);align-items:end;padding-left:var(--pad);min-height:min(760px,calc(100svh - 96px));position:relative;overflow:clip}
+.hero .say{padding:40px 0 clamp(48px,7vw,88px);align-self:center}
+h1{font-size:clamp(40px,4.7vw,70px)}
+.hero p{margin-top:22px;max-width:34ch;font-size:20px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.status{display:flex;align-items:center;gap:10px;font-weight:700;margin-top:26px!important}
+.status i{width:12px;height:12px;border-radius:50%;background:var(--navy);flex:none}
+.status.open i{background:#137a3d}
+.pic{position:relative;align-self:stretch;margin-top:26px;min-height:420px}
+.pic .ph{position:absolute;inset:0;border-radius:0 0 0 clamp(120px,19vw,290px);overflow:hidden;background:var(--navy)}
+.pic .ph img{object-position:62% 50%}
+.pic .swing{position:absolute;left:clamp(-104px,-7.4vw,-48px);bottom:clamp(8px,2vw,26px);height:62%;width:auto;overflow:visible}
+
+section{padding:clamp(64px,8vw,116px) var(--pad)}
+.lead{max-width:56ch;margin-top:18px;font-size:20px}
+
+/* shelves: photos stand on a rail and carry a price-rail style tag */
+.shelf{display:grid;gap:0 18px;margin-top:clamp(36px,4vw,56px)}
+.s1{grid-template-columns:7fr 5fr}.s2{grid-template-columns:4fr 4fr 4fr}
+.item{display:flex;flex-direction:column}
+.item .ph{height:clamp(300px,36vw,500px);overflow:hidden;border-radius:14px 14px 0 0;background:var(--sky)}
+.s2 .item .ph{height:clamp(300px,31vw,430px)}
+.rail{background:var(--navy);position:relative;height:46px;margin:0 -9px}
+.item:first-child .rail{margin-left:0;border-radius:0 0 0 8px}.item:last-child .rail{margin-right:0;border-radius:0 0 8px 0}
+.rail h3{position:absolute;left:22px;top:7px;background:var(--yellow);color:var(--navy);font:700 18px/32px var(--f-b);padding:0 14px;border-radius:4px;white-space:nowrap}
+.item p{padding:16px 12px 0 2px;max-width:42ch}
+.also{margin-top:clamp(44px,5vw,64px);font-size:clamp(22px,2.5vw,32px);line-height:1.35;font-weight:600;max-width:34em;text-wrap:pretty}
+
+/* errands */
+.errands{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px clamp(40px,7vw,110px)}
+.errands dl{border-top:2px solid rgba(255,255,255,.45)}
+.errands dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6px 28px;align-items:baseline;padding:26px 0;border-bottom:2px solid rgba(255,255,255,.45)}
+.errands dt{font:400 clamp(24px,2.7vw,36px)/1.1 var(--f-d)}
+.errands dd{font-size:19px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,110px);align-items:center}
+.about .ph{aspect-ratio:4/5;border-radius:0 0 0 clamp(80px,12vw,180px);overflow:hidden}
+.about p{margin-top:20px;max-width:52ch;font-size:20px}
+.about figure{margin-top:34px;display:grid;gap:22px}
+blockquote{font-weight:700;font-size:23px;line-height:1.3}
+.about cite{display:block;font:400 17px/1.4 var(--f-b);margin-top:4px;font-style:normal}
+
+/* visit */
+.visit{background:var(--yellow);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px clamp(36px,6vw,96px)}
+.visit address{font-style:normal;font-size:22px;line-height:1.4;margin-top:22px}
+.hours{width:100%;border-collapse:collapse;margin-top:30px;max-width:440px}
+.hours th{text-align:left;font-weight:400}.hours td{text-align:right;font-variant-numeric:tabular-nums}
+.hours th,.hours td{padding:7px 12px}
+.hours .today{background:var(--navy);color:#fff}.hours .today th,.hours .today td{font-weight:700}
+.hours .today th{border-radius:8px 0 0 8px}.hours .today td{border-radius:0 8px 8px 0}
+.map{min-height:440px;border-radius:14px;overflow:hidden;background:var(--sky)}
+.map iframe{width:100%;height:100%;min-height:440px;border:0;display:block}
+.reach{margin-top:26px;font-size:20px}
+
+footer{background:var(--navy);color:#fff;padding:52px var(--pad) max(100px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center;justify-content:space-between}
+footer .logo{width:124px;height:auto}
+footer p{max-width:54ch;font-size:16px}
+.by{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;gap:9px;background:#fff;color:#0A2238;border:2px solid var(--navy);border-radius:10px;padding:7px 12px 7px 9px;font-size:15px;font-weight:600;line-height:1.2;text-decoration:none}
+.by img{width:26px;height:auto}
+
+@media (max-width:860px){
+ body{font-size:17px}
+ .top{gap:14px;padding-block:10px}.home .logo{width:78px}
+ .top nav{display:none}.top .btn{margin-left:auto}
+ .hero{grid-template-columns:1fr;gap:0;min-height:0}
+ .hero .say{padding:20px 22px 0 0}
+ .acts{gap:10px}.acts .btn{padding:0 16px;font-size:16px}
+ .pic{min-height:0;height:88vw;max-height:520px;margin:34px 0 0 34px}
+ .pic .ph{border-radius:0 0 0 34vw}
+ .pic .swing{left:-34px;bottom:14px;height:62%}
+ .s1,.s2{grid-template-columns:1fr;gap:34px}
+ .item .ph,.s2 .item .ph{height:min(78vw,440px)}
+ .rail,.item:first-child .rail,.item:last-child .rail{margin:0;border-radius:0 0 8px 8px}
+ .errands,.about,.visit{grid-template-columns:1fr}
+ .errands dl div{grid-template-columns:1fr}
+ .about .ph{aspect-ratio:1/1}
+ .map,.map iframe{min-height:340px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="p1" fill-rule="evenodd" d="M85.5 198.2C85.5 197.6 85.5 175.0 85.5 147.9C85.5 120.8 85.4 98.3 85.3 97.9L85.2 97.2L71.6 97.2L58.0 97.2L58.0 55.9L58.0 14.5L112.0 14.5C158.4 14.5 166.1 14.6 166.4 14.9C167.2 15.7 167.3 16.5 167.2 55.8C167.2 89.9 167.2 95.2 166.9 95.8C166.7 96.1 166.4 96.6 166.3 96.8C166.2 97.2 165.3 97.3 153.1 97.2C141.4 97.2 140.0 97.3 139.9 97.6C139.8 97.9 139.8 120.8 139.8 148.6L139.8 199.2L112.6 199.2L85.5 199.2L85.5 198.2ZM182.8 199.0C182.5 198.9 182.1 198.5 182.0 198.1C181.8 197.7 181.8 165.7 181.8 106.8C181.8 17.8 181.8 16.0 182.2 15.5L182.7 14.9L209.1 14.9C230.4 14.9 235.5 14.9 235.8 15.2C236.1 15.5 236.1 21.9 236.2 48.7C236.4 81.1 236.4 81.8 236.9 82.1C237.3 82.4 239.5 82.5 250.1 82.5L262.8 82.5L263.4 81.9L264.0 81.3L264.0 48.6C264.0 30.6 264.1 15.7 264.2 15.6C264.7 14.8 265.9 14.7 291.3 14.7C316.6 14.8 317.8 14.8 318.3 15.6C318.4 15.7 318.5 56.9 318.5 107.0L318.5 198.2L318.0 198.6C317.1 199.4 264.9 199.4 264.4 198.6C264.1 198.2 264.0 193.3 264.0 165.2C264.0 131.9 264.0 131.5 263.2 130.9C263.0 130.8 257.1 130.8 250.1 130.8C237.6 130.8 237.2 130.8 236.8 131.2C236.3 131.7 236.2 132.1 236.2 165.0C236.2 193.2 236.2 198.2 235.9 198.6C235.5 199.1 235.0 199.1 209.5 199.2C194.1 199.2 183.1 199.1 182.8 199.0ZM331.5 198.9C330.5 198.4 330.4 198.7 333.9 184.0C334.3 182.0 335.2 178.2 335.9 175.5C336.5 172.8 337.2 169.7 337.5 168.6C337.8 167.5 338.1 165.8 338.4 164.9C338.6 163.9 339.2 161.4 339.6 159.4C340.5 155.6 341.7 150.5 343.5 142.5C344.0 140.1 344.8 136.7 345.2 135.0C345.6 133.3 346.4 129.8 347.0 127.4C347.6 124.9 348.4 121.2 348.9 119.2C350.0 114.4 350.8 111.1 352.1 105.1C352.7 102.4 353.4 99.7 353.5 99.2C353.8 98.1 358.1 79.8 360.5 69.2C361.6 64.5 362.9 58.7 363.5 56.2C364.1 53.8 365.0 49.7 365.6 47.0C366.9 41.5 371.1 23.1 372.1 18.8C372.5 17.3 373.0 15.8 373.2 15.4L373.7 14.9L411.9 14.9L450.0 14.9L450.5 15.4C450.7 15.7 451.1 16.9 451.4 17.9C451.8 19.8 452.4 22.4 453.5 27.2C453.8 28.4 454.2 30.1 454.4 30.9C462.3 64.9 464.1 72.7 465.1 77.1C466.0 81.1 468.1 90.2 470.5 100.4C471.2 103.3 472.2 107.6 472.7 110.0C473.6 113.8 474.5 117.8 476.9 127.9C477.2 129.2 478.2 133.3 479.0 136.9C479.8 140.4 480.9 144.8 481.3 146.6C481.7 148.4 482.8 153.3 483.8 157.5C484.8 161.7 486.2 168.0 487.0 171.5C487.8 175.0 489.0 180.1 489.6 182.9C493.4 199.3 493.2 198.3 492.5 198.8C491.9 199.2 489.6 199.3 466.0 199.2L440.0 199.2L439.4 198.7C438.8 198.2 438.6 197.3 437.5 192.5C435.6 184.3 435.7 184.5 433.8 176.4C432.7 171.5 431.9 168.8 431.6 168.5C430.9 167.7 392.8 167.7 392.2 168.5C391.8 168.9 390.4 174.6 387.4 188.0C384.9 198.8 385.0 198.6 383.9 199.0C382.7 199.4 332.3 199.3 331.5 198.9ZM512.1 199.0C510.7 198.7 510.8 201.8 510.8 147.5C510.8 99.2 510.7 97.3 510.3 96.9C509.9 96.5 508.6 96.5 497.1 96.5C486.5 96.5 484.3 96.4 483.9 96.1C483.1 95.6 483.1 16.1 483.8 15.3C484.5 14.6 591.5 14.6 592.2 15.3C592.6 15.7 592.6 17.7 592.7 55.2C592.7 76.9 592.7 94.9 592.6 95.2C592.3 96.5 592.8 96.5 579.0 96.5C569.3 96.5 566.2 96.6 565.9 96.8C565.5 97.1 565.5 100.4 565.4 147.7C565.4 195.8 565.4 198.3 564.9 198.7C564.5 199.1 563.1 199.1 538.7 199.2C524.5 199.2 512.5 199.1 512.1 199.0ZM414.7 150.2C415.0 149.6 415.0 148.1 414.8 141.3C414.6 136.8 414.6 132.8 414.7 132.4C415.0 130.8 415.3 130.8 427.9 132.5C432.3 133.1 432.6 132.9 431.6 129.4C430.6 125.7 430.4 126.1 436.6 120.6C442.1 115.9 447.0 111.4 447.6 110.8C448.3 110.0 447.9 109.3 446.2 108.5C443.7 107.2 443.7 107.4 445.4 100.6C447.1 93.4 447.2 93.5 443.7 94.4C442.8 94.6 440.9 95.1 439.4 95.4C435.7 96.1 435.8 96.2 434.6 92.1C433.9 89.8 433.5 89.9 430.8 93.2C429.6 94.7 428.0 96.6 427.4 97.5C425.7 99.6 424.6 100.1 424.2 99.0C424.1 98.6 424.6 95.1 425.4 90.6C427.7 77.6 427.8 77.9 423.8 80.3C420.2 82.3 420.5 82.5 416.7 74.9C412.8 67.3 413.1 67.4 410.7 72.2C405.6 82.5 406.0 82.1 402.4 80.2C398.6 78.2 398.6 78.2 399.8 85.2C402.3 99.9 402.2 99.0 401.6 99.5C401.1 100.0 400.3 99.3 397.9 96.5C391.8 89.1 392.1 89.3 391.1 93.0C390.3 96.1 390.2 96.2 385.0 95.0C378.4 93.5 378.8 93.0 380.7 100.5C382.3 107.2 382.3 107.1 379.9 108.4C377.6 109.6 377.6 110.0 379.5 111.8C381.4 113.6 386.2 117.9 390.6 121.8C395.5 126.0 395.4 125.8 394.4 129.4C393.7 131.8 393.7 132.7 394.4 132.8C394.7 132.8 398.3 132.5 402.5 131.9C409.6 131.0 410.1 131.0 410.7 131.4L411.3 131.8L411.1 140.8C410.9 151.3 410.9 151.1 413.1 151.0C414.2 150.9 414.4 150.8 414.7 150.2Z"/><path id="p2" fill-rule="evenodd" d="M102.6 286.0C82.3 285.0 66.6 272.8 63.8 255.7C61.6 242.4 67.3 229.4 78.6 221.6C88.1 215.1 101.4 212.2 113.8 213.7C123.3 214.9 131.4 217.0 136.6 219.7C138.8 220.8 138.7 221.2 136.3 225.3C135.2 227.1 133.7 229.8 132.9 231.1C129.5 237.0 125.5 243.7 124.9 244.6C124.1 245.7 124.5 245.7 118.9 244.6C114.1 243.7 105.7 243.8 103.1 244.7C98.2 246.5 97.8 250.9 102.3 253.1C106.4 255.0 116.4 254.9 122.0 252.9C124.0 252.1 124.4 252.3 125.7 254.8C126.2 255.7 127.4 257.8 128.4 259.6C129.4 261.4 130.9 264.2 131.7 265.8C132.6 267.3 133.9 269.7 134.6 271.0C137.8 276.8 138.5 278.3 138.3 278.7C137.3 280.5 126.7 283.8 116.6 285.5C115.0 285.8 107.6 286.3 106.4 286.2C106.1 286.2 104.4 286.1 102.6 286.0ZM181.5 286.0C169.8 285.4 158.5 279.3 151.3 269.7C143.2 259.0 142.6 243.5 149.8 231.9C157.9 218.8 174.5 211.5 191.0 213.8C207.7 216.0 220.8 226.8 224.4 241.5C225.4 245.3 225.4 253.8 224.5 257.6C221.7 269.8 211.8 279.9 198.9 284.1C193.3 285.8 188.7 286.3 181.5 286.0ZM383.6 285.1C383.2 284.9 382.5 284.1 382.0 283.4C381.5 282.7 380.2 281.0 379.1 279.6C375.6 275.0 372.6 271.2 370.7 268.6C366.8 263.5 367.0 263.3 367.0 274.6C367.0 283.2 367.0 283.7 366.5 284.3L366.0 284.9L349.4 284.8C333.5 284.8 332.7 284.8 332.3 284.4C331.8 283.7 331.8 215.8 332.4 215.1C332.7 214.6 333.1 214.6 344.6 214.6C358.5 214.6 356.7 214.2 360.0 218.4C365.5 225.5 368.0 228.9 370.2 231.8C373.7 236.4 374.2 236.8 374.6 236.7C375.0 236.5 375.0 235.3 375.0 226.1C375.0 217.4 375.1 215.5 375.4 215.1C375.7 214.6 376.2 214.6 391.7 214.6C407.2 214.5 409.3 214.6 409.8 215.3C409.9 215.5 410.0 231.2 409.9 250.2C409.9 284.1 409.9 284.8 409.4 285.1C408.6 285.7 384.4 285.7 383.6 285.1ZM239.0 284.8C237.5 284.6 237.6 286.7 237.6 249.7C237.6 217.2 237.6 215.5 238.1 215.1C238.7 214.4 290.7 214.3 295.0 214.9C304.4 216.3 310.3 219.4 314.4 225.2C316.4 228.0 318.0 233.6 317.7 236.5C316.9 242.6 315.2 246.2 311.2 249.4C309.2 251.1 309.1 251.5 310.5 253.1C312.8 255.7 316.1 260.5 317.8 263.8C321.2 270.6 324.5 283.3 323.2 284.5C322.7 284.9 322.4 284.9 304.6 284.8L288.3 284.8L287.8 284.1C287.6 283.7 287.3 282.6 287.2 281.0C286.2 267.8 281.7 260.1 274.5 259.1C272.4 258.8 272.5 258.1 272.5 271.8C272.5 281.8 272.4 284.0 272.1 284.4C271.8 284.8 271.3 284.9 255.7 284.9C246.9 284.9 239.3 284.8 239.0 284.8ZM426.4 284.8C425.2 284.6 425.2 285.9 425.2 249.6C425.2 218.0 425.3 215.3 425.7 215.0C426.3 214.5 489.2 214.5 489.8 215.0C490.2 215.3 490.3 216.1 490.2 223.5L490.1 231.6L489.5 231.9C489.0 232.2 485.6 232.2 474.7 232.2C464.1 232.2 460.5 232.3 460.3 232.5C460.1 232.8 460.0 234.0 460.0 236.5C460.0 241.5 458.8 241.0 470.9 241.0L480.7 241.0L481.1 241.6C481.7 242.4 481.7 257.2 481.1 258.0C480.6 258.5 480.6 258.5 471.2 258.5C461.9 258.5 460.7 258.6 460.2 259.3C459.8 259.9 460.0 266.4 460.4 266.7C460.6 266.9 464.6 267.0 475.1 267.1C489.1 267.1 489.6 267.1 489.9 267.6C490.4 268.3 490.4 283.7 489.9 284.4C489.6 284.8 488.6 284.8 458.2 284.9C441.0 284.9 426.6 284.9 426.4 284.8ZM501.9 284.8C500.7 284.6 500.8 285.8 500.8 249.6C500.8 218.0 500.8 215.3 501.2 215.0C501.8 214.5 555.8 214.5 558.9 215.0C571.0 216.9 578.3 222.7 580.4 232.1C581.1 235.4 581.1 236.0 580.5 239.0C579.5 243.4 578.0 246.0 574.7 249.1C572.0 251.5 572.0 251.4 574.3 253.9C580.3 260.6 585.1 271.7 586.5 281.8C587.0 285.1 588.9 284.8 568.9 284.8L551.8 284.9L551.2 284.3C550.8 283.9 550.6 283.4 550.5 281.5C549.4 268.4 545.7 261.4 539.0 259.4C535.3 258.3 535.5 257.6 535.5 272.1C535.5 281.9 535.4 284.2 535.2 284.5C534.9 284.7 503.2 285.0 501.9 284.8ZM189.0 254.1C193.4 251.7 194.2 246.0 190.5 242.6C184.8 237.6 175.5 242.7 177.7 249.8C179.1 254.2 184.8 256.4 189.0 254.1ZM276.7 242.2C284.4 241.0 284.8 231.1 277.3 229.4C272.5 228.3 272.5 228.3 272.5 235.7C272.5 242.4 272.6 242.9 274.4 242.6C274.6 242.6 275.7 242.4 276.7 242.2ZM540.6 242.1C544.7 241.1 546.7 237.9 545.6 234.1C544.8 231.2 542.2 229.4 538.2 229.1C535.5 228.9 535.6 228.6 535.6 235.8L535.6 241.8L536.2 242.3C536.9 242.8 537.5 242.8 540.6 242.1Z"/><path id="p3" fill-rule="evenodd" d="M84.9 404.3C71.9 403.1 54.4 399.2 53.1 397.2C52.8 396.6 53.1 395.5 58.0 380.9C60.9 372.2 63.4 365.0 63.6 364.8C64.1 364.3 64.4 364.6 66.7 367.3C72.8 374.6 82.5 379.8 89.9 379.8C95.8 379.8 99.5 375.6 97.2 371.7C95.7 369.1 93.1 367.6 83.4 363.7C64.5 356.2 58.1 349.8 57.0 337.6C56.4 330.6 58.6 320.1 60.8 319.4C61.3 319.2 61.4 319.2 65.3 321.7L67.7 323.2L70.4 319.7C71.9 317.8 73.2 316.2 73.2 316.0C73.2 315.9 72.2 314.9 70.9 313.7C67.5 310.7 67.5 310.7 71.2 308.5C86.0 299.5 116.8 298.4 143.0 305.8C147.5 307.0 148.5 307.4 148.6 308.1C148.7 308.4 148.0 310.8 146.7 314.1C145.6 317.1 143.3 323.5 141.6 328.2C138.1 338.1 137.9 338.5 137.4 338.5C137.2 338.5 135.5 336.9 133.6 335.0C125.5 326.9 115.6 323.1 107.9 325.1C104.5 326.0 102.5 329.2 103.6 331.8C104.8 334.4 107.0 335.6 121.8 341.3C143.2 349.6 149.4 355.5 150.8 368.9C152.6 386.6 141.1 399.3 119.5 403.4C111.8 404.8 95.5 405.2 84.9 404.3ZM300.8 404.3C280.7 401.1 263.5 386.5 258.1 368.1C250.2 340.6 264.6 312.9 291.8 303.7C301.2 300.5 314.3 300.1 324.5 302.8C341.0 307.1 355.6 320.4 360.9 336.0C364.6 347.2 364.3 361.1 360.0 371.9C354.2 386.8 339.7 399.4 323.9 403.2C317.5 404.8 307.2 405.3 300.8 404.3ZM180.3 402.9C179.9 402.8 179.6 402.3 179.5 402.0C179.4 401.7 179.3 389.3 179.3 374.6C179.3 350.0 179.2 347.8 178.8 347.5C178.5 347.2 176.4 347.1 167.9 347.1C156.8 347.1 156.4 347.1 156.2 346.2C156.1 345.9 156.0 336.1 156.0 324.6C156.0 303.8 156.0 303.5 156.5 303.0C157.1 302.4 247.7 302.2 248.6 302.8C249.2 303.3 249.2 346.1 248.6 346.7C248.3 347.1 246.7 347.1 237.7 347.2C226.1 347.2 226.1 347.2 225.9 348.1C225.8 348.4 225.8 360.7 225.8 375.4C225.8 398.1 225.7 402.2 225.4 402.6C224.9 403.3 181.4 403.5 180.3 402.9ZM380.6 402.6L380.0 402.0L380.0 352.8C380.0 303.8 380.0 303.5 380.5 303.0C381.0 302.5 381.3 302.5 415.9 302.5C451.7 302.5 455.3 302.6 459.8 303.5C478.5 307.3 489.2 321.1 486.4 338.0C485.4 343.4 483.0 347.8 478.4 352.2C475.1 355.3 475.1 355.2 476.7 357.0C485.8 367.7 491.6 381.1 494.4 398.0L495.1 402.3L494.5 402.8C493.7 403.5 448.1 403.4 447.4 402.7C447.1 402.4 446.8 401.0 446.4 397.0C444.2 377.5 439.7 368.7 430.6 366.4C428.8 365.9 427.4 365.9 427.0 366.4C426.8 366.6 426.7 371.1 426.7 384.5L426.6 402.3L426.0 402.8C425.5 403.2 424.7 403.2 403.3 403.2L381.2 403.2L380.6 402.6ZM507.0 402.8L506.4 402.3L506.3 352.9C506.2 303.7 506.2 303.5 506.7 303.0C507.5 302.2 592.2 302.2 593.0 303.0C593.7 303.7 593.8 326.7 593.1 327.4C592.8 327.7 590.6 327.8 573.4 327.8C558.4 327.8 554.0 327.8 553.5 328.1L552.9 328.4L552.8 333.9C552.7 338.7 552.8 339.4 553.2 339.8C553.6 340.2 554.3 340.2 566.9 340.2C579.4 340.2 580.2 340.3 580.6 340.7C581.3 341.4 581.2 364.5 580.5 365.1C580.1 365.5 578.8 365.5 566.8 365.5C554.3 365.5 553.6 365.5 553.2 366.0C552.5 366.7 552.5 377.4 553.2 377.7C553.6 377.9 560.2 378.0 573.1 378.0C592.2 378.0 592.5 378.0 593.0 378.5C593.5 379.0 593.5 379.3 593.5 390.5L593.5 402.0L592.9 402.6L592.3 403.2L549.9 403.2C508.6 403.2 507.5 403.2 507.0 402.8ZM312.1 360.4C315.2 359.7 317.7 357.8 319.2 354.7C320.2 352.7 320.2 347.6 319.2 345.4C315.4 337.7 304.1 337.7 300.4 345.3C296.5 353.5 303.3 362.2 312.1 360.4ZM430.8 342.5C436.3 341.8 439.3 339.5 440.2 335.2C441.0 331.1 439.1 326.5 435.8 324.7C432.4 322.8 426.8 322.7 426.7 324.5C426.7 324.7 426.7 328.7 426.7 333.4C426.7 343.8 426.4 343.1 430.8 342.5Z"/><path id="pa" d="M81.6 330.3C78.5 329.4 72.9 326.5 64.6 321.3C62.6 320.0 61.1 319.2 60.7 319.2C60.2 319.2 60.0 319.1 60.0 318.7C60.0 318.4 59.3 317.8 57.8 316.7C39.2 303.2 26.4 287.7 18.8 269.6C11.4 251.8 8.7 228.6 11.5 206.2C12.3 200.2 13.7 192.5 14.8 188.6C19.3 172.2 25.5 159.6 38.1 141.5C41.9 136.1 41.9 136.2 41.4 135.4C41.1 134.9 37.6 131.4 30.1 124.2C27.7 122.0 27.0 121.1 27.0 120.6C27.0 119.9 26.9 119.9 31.0 119.4C32.6 119.2 34.9 118.8 36.2 118.6C37.6 118.4 39.7 118.1 41.0 118.0C42.3 117.8 44.3 117.6 45.5 117.4C46.7 117.2 48.8 116.9 50.1 116.7C51.5 116.6 53.2 116.4 54.0 116.2C54.8 116.1 56.3 115.9 57.4 115.7C58.5 115.6 60.6 115.3 62.0 115.1C63.4 114.9 65.5 114.6 66.6 114.5C67.7 114.4 69.9 114.1 71.5 113.9C73.1 113.6 75.2 113.4 76.1 113.3C80.4 112.7 83.7 112.2 84.4 111.8C84.9 111.6 85.5 111.5 86.0 111.6C86.4 111.7 91.2 111.2 97.0 110.4C106.2 109.1 107.4 109.0 107.7 109.3C108.1 109.7 108.0 112.1 107.3 122.0C106.3 134.7 105.5 145.6 105.0 152.5C104.7 156.4 104.4 161.1 104.3 163.0C104.0 166.8 103.4 175.2 103.0 180.9C102.6 186.9 102.2 191.1 102.1 191.7C101.8 193.0 101.0 192.4 93.7 185.4C88.0 179.8 86.5 178.5 85.9 178.5C85.5 178.5 85.2 178.4 85.2 178.1C85.2 177.0 82.6 174.2 81.6 174.2C81.0 174.2 78.3 177.3 70.7 186.0C56.8 202.1 48.6 216.7 43.9 233.6C41.7 241.6 41.0 246.2 41.0 253.5C41.0 258.8 41.1 260.0 42.2 266.4C43.8 275.4 49.3 287.4 56.8 298.1C60.7 303.7 66.6 310.2 67.6 310.2C68.1 310.2 68.2 310.4 68.2 310.8C68.2 311.7 73.9 316.6 81.4 322.0C86.1 325.5 87.2 326.7 87.2 328.5C87.2 330.6 85.2 331.2 81.6 330.3Z"/><path id="pl" d="M411.5 146.3C411.3 130.1 411.3 130.2 410.9 130.0C410.6 129.8 406.7 130.1 404.7 130.5C404.0 130.7 402.5 130.9 401.2 131.0C399.9 131.1 398.4 131.3 397.8 131.4C395.8 131.6 395.6 131.3 396.0 128.7C396.5 125.7 396.3 125.0 394.6 123.6C393.8 122.9 392.4 121.6 391.4 120.8C390.4 119.9 388.3 118.0 386.7 116.6C379.8 110.6 379.5 110.1 381.6 108.9C383.6 107.7 383.6 107.2 382.1 101.1C380.7 95.3 380.7 95.2 385.8 96.5C390.4 97.6 391.2 97.4 391.8 94.9C392.4 92.8 393.2 92.9 395.4 95.6C400.5 101.7 401.4 102.4 402.6 101.0C403.1 100.5 403.1 97.4 402.6 95.2C402.4 94.3 402.2 92.8 402.0 91.9C401.9 90.9 401.5 88.7 401.2 87.0C400.5 82.3 400.5 81.8 401.6 81.8C402.1 81.7 402.9 82.0 403.5 82.2C406.1 83.4 406.6 83.0 409.8 76.7C412.8 70.6 412.9 70.6 414.6 73.9C419.5 83.3 419.5 83.4 422.6 82.1C425.0 81.1 425.7 81.4 425.4 83.3C424.9 87.0 424.8 87.9 424.5 88.9C424.0 91.5 423.8 92.8 423.8 93.5C423.8 93.9 423.6 94.9 423.4 95.7C422.5 99.0 423.0 101.5 424.6 101.5C425.7 101.5 426.1 101.1 429.5 96.8C431.8 93.9 432.2 93.5 432.9 93.5C433.7 93.5 433.7 93.6 434.0 94.7C434.6 97.2 435.7 97.6 439.6 96.6C445.0 95.3 445.7 95.6 444.7 99.0C442.5 106.6 442.4 107.9 444.5 108.9C445.4 109.3 445.5 109.4 445.5 110.2C445.5 111.1 445.3 111.3 442.2 114.0C433.9 121.2 430.1 124.8 429.9 125.7C429.8 126.1 429.9 127.3 430.1 128.4C430.5 131.3 430.1 131.7 427.7 131.3C426.8 131.1 425.5 131.0 424.8 131.0C424.2 131.0 422.9 130.8 422.1 130.6C421.3 130.4 420.0 130.3 419.2 130.3C418.5 130.2 417.4 130.1 416.8 130.0C414.6 129.5 414.8 128.7 414.8 140.5L414.8 151.0L413.1 151.0L411.5 151.0L411.5 146.3Z"/>
+</defs></svg>
+
+<div id="intro" aria-hidden="true">
+  <div class="sheet"></div>
+  <svg class="logo" viewBox="8 12 590 398">
+    <defs><mask id="ms" maskUnits="userSpaceOnUse" x="-20" y="60" width="180" height="300"><path class="sweep" pathLength="1" fill="none" stroke="#fff" stroke-width="112" d="M98 342 C40 312 10 262 26 206 C38 164 66 138 122 92"/></mask></defs>
+    <g class="all"><g class="w1"><use href="#p1"/><use href="#pl" class="plug"/></g><g class="w2"><use href="#p2"/></g><g class="w3"><use href="#p3"/></g>
+    <g mask="url(#ms)"><use href="#pa" class="ar"/></g>
+    <g class="lf"><use href="#pl"/></g>
+    <g class="pop"><path d="M413 52V34M457 70l13-13M369 70l-13-13M472 112h16M354 112h-16"/></g></g>
+  </svg>
+</div>
+
+<header class="top">
+  <button class="home" type="button" id="replay" aria-label="That Corner Store. Replay the logo animation"><svg class="logo" viewBox="8 12 590 398" role="img" aria-label="That Corner Store"><use href="#p1" class="w1"/><use href="#p2" class="w2"/><use href="#p3" class="w3"/><use href="#pa" class="ar"/><use href="#pl" class="lf"/></svg></button>
+  <nav aria-label="Main"><a href="#store">What's in store</a><a href="#errands">Parcels, lottery, ATM</a><a href="#about">About</a><a href="#visit">Hours and location</a></nav>
+  <a class="btn" href="tel:+16136923802">(613) 692-3802</a>
+</header>
+
+<main>
+<div class="hero">
+  <div class="say">
+    <h1>Slushes, snacks and good coffee, just around the corner.</h1>
+    <p>Barrhaven's neighbourhood convenience store, at 3812 Greenbank Road.</p>
+    <p class="status" id="status" role="status"><i></i><span>Open every day from 9 a.m.</span></p>
+    <div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=3812+Greenbank+Rd+Nepean+ON+K2J7B8" target="_blank" rel="noopener">Get directions</a><a class="btn line" href="#store">See what's in store</a></div>
+  </div>
+  <div class="pic">
+    <div class="ph"><img src="img/store.webp" alt="Inside the store: snack shelves in the middle, drink coolers along the right wall and an ice cream freezer by the counter" fetchpriority="high"></div>
+    <svg class="swing" viewBox="10 107 99 226" aria-hidden="true"><use href="#pa" fill="#F14827"/></svg>
+  </div>
+</div>
+
+<section id="store">
+  <h2>What's on the shelf</h2>
+  <div class="shelf s1">
+    <div class="item"><div class="ph"><img src="img/flavours.webp" loading="lazy" alt="Two Slush Puppie machines with six flavours, from grape and orange to lime" style="object-position:50% 60%"></div><div class="rail"><h3>Slush Puppie</h3></div><p>Six flavours at a time. They change often, so there's usually a new one to try.</p></div>
+    <div class="item"><div class="ph"><img src="img/candy.webp" loading="lazy" alt="A wall of bagged candy, including Maynards, Sour Patch Kids, Reese's and Haribo"></div><div class="rail"><h3>Candy wall</h3></div><p>Gummies, chocolate and sours, hung four rows high.</p></div>
+  </div>
+  <div class="shelf s2">
+    <div class="item"><div class="ph"><img src="img/coffee.webp" loading="lazy" alt="The coffee bar, under a large Equator Coffee Roasters sign" style="object-position:50% 64%"></div><div class="rail"><h3>Equator coffee</h3></div><p>Lattes, cappuccinos and fresh drip, all from the coffee bar by the window.</p></div>
+    <div class="item"><div class="ph"><img src="img/treats.webp" loading="lazy" alt="A Menchie's frozen yogurt freezer beside an f'real blending machine" style="object-position:50% 40%"></div><div class="rail"><h3>Shakes and froyo</h3></div><p>Blend your own f'real milkshake, or grab a tub of Menchie's frozen yogurt.</p></div>
+    <div class="item"><div class="ph"><img src="img/coolers.webp" loading="lazy" alt="A row of coolers filled with pop, energy drinks and juice" style="object-position:70% 50%"></div><div class="rail"><h3>Cold drinks</h3></div><p>Pop, juice and energy drinks, with four coolers to pick from.</p></div>
+  </div>
+  <p class="also">There's also warm nachos and cheese, chips, donuts, ice cream, bread, milk, eggs and pet food, for when you'd rather skip the big grocery run.</p>
+</section>
+
+<section id="errands" class="errands onblue">
+  <h2>Get your errands done too</h2>
+  <dl>
+    <div><dt>Parcels</dt><dd>Pick up and drop off with UPS, FedEx and Purolator.</dd></div>
+    <div><dt>Lottery</dt><dd>Licensed Ontario lottery retailer. Lotto Max, 6/49, Pro-Line and instant tickets.</dd></div>
+    <div><dt>ATM</dt><dd>Cash machine inside the store.</dd></div>
+  </dl>
+</section>
+
+<section id="about" class="about">
+  <div class="ph"><img src="img/counter.webp" loading="lazy" alt="The front counter, with chocolate bars below it and an ice cream freezer beside it" style="object-position:50% 80%"></div>
+  <div>
+    <h2>A store that listens to its neighbours</h2>
+    <p>Ask for something and there's a good chance it ends up on the shelf. The store keeps changing with what Barrhaven asks for, and being kind to people comes first.</p>
+    <figure>
+      <div><blockquote>“Amazing family owned store with exceptional service.”</blockquote><cite>Thea W</cite></div>
+      <div><blockquote>“Friendly staff and clean environment.”</blockquote><cite>K Ho</cite></div>
+    </figure>
+  </div>
+</section>
+
+<section id="visit" class="visit">
+  <div>
+    <h2>Come by</h2>
+    <address>3812 Greenbank Road<br>Nepean, Ontario K2J 7B8</address>
+    <table class="hours" id="hours"><tbody>
+      <tr data-d="1"><th scope="row">Monday</th><td>9 a.m. to 9 p.m.</td></tr><tr data-d="2"><th scope="row">Tuesday</th><td>9 a.m. to 9 p.m.</td></tr><tr data-d="3"><th scope="row">Wednesday</th><td>9 a.m. to 9 p.m.</td></tr><tr data-d="4"><th scope="row">Thursday</th><td>9 a.m. to 9 p.m.</td></tr><tr data-d="5"><th scope="row">Friday</th><td>9 a.m. to 9 p.m.</td></tr><tr data-d="6"><th scope="row">Saturday</th><td>9 a.m. to 9 p.m.</td></tr><tr data-d="0"><th scope="row">Sunday</th><td>9 a.m. to 8 p.m.</td></tr>
+    </tbody></table>
+    <p class="reach">Looking for something we don't carry? Call <a href="tel:+16136923802">(613) 692-3802</a> or email <a href="mailto:info@thatcornerstore.ca">info@thatcornerstore.ca</a>.</p>
+  </div>
+  <div class="map"><iframe title="Map showing 3812 Greenbank Road" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=3812+Greenbank+Rd,+Nepean,+ON+K2J+7B8&z=15&output=embed"></iframe></div>
+</section>
+</main>
+
+<footer class="onnavy">
+  <svg class="logo inv" viewBox="8 12 590 398" role="img" aria-label="That Corner Store"><use href="#p1" class="w1"/><use href="#p2" class="w2"/><use href="#p3" class="w3"/><use href="#pa" class="ar"/><use href="#pl" class="lf"/></svg>
+  <p>This is a redesign concept made by <a href="https://crossmind.ca/">Crossmind Solutions</a>. It isn't the store's official website, which is at <a href="https://www.thatcornerstore.ca/">thatcornerstore.ca</a>.</p>
+</footer>
+<a class="by" href="https://crossmind.ca/"><img src="img/crossmind.png" alt="">Concept by Crossmind</a>
+
+<script>
+(function(){
+  var root=document.documentElement, intro=document.getElementById('intro'), svg=intro.querySelector('svg'), sheet=intro.querySelector('.sheet'),
+      home=document.getElementById('replay'), timers=[], busy=false;
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Browsers only allow sound after a tap, so the first load is silent and tapping the logo replays it with the "dink".
+  function dink(ctx){
+    var t=ctx.currentTime+1.27;
+    [[1976,.22,.5],[2637,.16,.7],[5274,.05,.25]].forEach(function(n){
+      var o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=n[0]; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(n[1],t+.004); g.gain.exponentialRampToValueAtTime(.0001,t+n[2]); o.start(t); o.stop(t+n[2]+.05);
+    });
+  }
+  function done(){ intro.className=''; svg.getAnimations().concat(sheet.getAnimations()).forEach(function(a){a.cancel();}); root.classList.remove('waiting'); document.body.classList.remove('locked'); busy=false; }
+  function land(){ // shrink the finished logo into its spot in the header while the yellow lifts away
+    if(!busy||intro.dataset.landing) return; intro.dataset.landing=1; timers.forEach(clearTimeout);
+    var a=svg.getBoundingClientRect(), b=home.querySelector('svg').getBoundingClientRect(), k=b.width/a.width;
+    var o={duration:480,easing:'cubic-bezier(.6,0,.15,1)',fill:'forwards'};
+    svg.animate([{transform:'translate(-50%,-50%)'},{transform:'translate('+(b.left-innerWidth/2)+'px,'+(b.top-innerHeight/2)+'px) scale('+k+')'}],o);
+    sheet.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 100% 0)'}],o).onfinish=function(){ delete intro.dataset.landing; done(); };
+  }
+  function play(){ if(busy) return; busy=true; root.classList.add('waiting'); document.body.classList.add('locked'); intro.className='on'; void intro.offsetWidth; intro.classList.add('play'); timers=[setTimeout(land,2000)]; }
+  intro.addEventListener('click',land);
+  document.addEventListener('keydown',function(e){ if(busy&&e.key!=='Tab') land(); });
+  home.addEventListener('click',function(){ window.scrollTo(0,0); if(calm||!svg.animate) return; try{ dink(new (window.AudioContext||window.webkitAudioContext)()); }catch(e){} play(); });
+  if(!calm&&svg.animate&&!location.hash) play();
+
+  // Open or closed, in Ottawa time
+  function status(){
+    var p={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/Toronto',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
+    var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), h=+p.hour+(+p.minute)/60, close=d===0?20:21, el=document.getElementById('status');
+    var open=h>=9&&h<close; el.classList.toggle('open',open);
+    el.lastChild.textContent=open?'Open now until '+(close-12)+' p.m.':(h<9?'Closed right now. Opens at 9 a.m.':'Closed right now. Opens tomorrow at 9 a.m.');
+    document.querySelectorAll('#hours tr').forEach(function(r){ r.classList.toggle('today',+r.dataset.d===d); });
+  }
+  status(); setInterval(status,60000);
+})();
+</script>
+</body>
+</html>
