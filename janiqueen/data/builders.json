@@ -892,7 +892,7 @@
   "homes": 2575,
   "last": "2023-11",
   "name": "Dcr Phoenix Development Corporation Limited",
-  "sites": 14
+  "sites": 13
  },
  "dcr-phoenix-rentals": {
   "checked": "2026-12-21",
@@ -1955,7 +1955,7 @@
    "613-569-0093",
    "613-569-1366"
   ],
-  "sites": 12,
+  "sites": 11,
   "source": "website",
   "website": "https://marant.ca"
  },
@@ -2135,7 +2135,7 @@
   "phones": [
    "613-230-7051"
   ],
-  "sites": 56,
+  "sites": 55,
   "source": "manual",
   "website": "https://www.minto.com/ottawa"
  },
@@ -2634,7 +2634,7 @@
   "phones": [
    "613-739-7111"
   ],
-  "sites": 92,
+  "sites": 90,
   "source": "manual",
   "website": "https://www.richcraft.com"
  },
