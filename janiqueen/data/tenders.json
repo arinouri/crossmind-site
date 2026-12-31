@@ -85,6 +85,20 @@
    "where": "Saskatoon"
   },
   {
+   "buyer": "Canadian Food Inspection Agency (CFIA)",
+   "closing": "2027-01-29T14:00",
+   "contact": "Catherine Clairoux",
+   "email": "catherine.clairoux@inspection.gc.ca",
+   "local": false,
+   "phone": "",
+   "published": "2026-12-30",
+   "ref": "cb-292-94236279",
+   "source": "Federal (CanadaBuys)",
+   "title": "Janitorial Services – Charlottetown Laboratory",
+   "url": "https://canadabuys.canada.ca/en/tender-opportunities?search_filter=cb-292-94236279",
+   "where": "Charlottetown"
+  },
+  {
    "buyer": "Department of Transport (TC)",
    "closing": "2027-02-01T12:00",
    "contact": "Suzanne LeBreton",
@@ -113,5 +127,5 @@
    "where": "British Columbia · Alberta"
   }
  ],
- "updated": "2026-12-30T16:59Z"
+ "updated": "2026-12-31T17:11Z"
 }
